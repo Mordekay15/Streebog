@@ -20,7 +20,7 @@ import java.util.Set;
 
 public class ImageFileFrame extends FileFrame {
     private static final Set<String> formats = Set.of("gif", "png", "jpg");
-//    TODO: при работе с сохранением изображений --> использовать ТОЛЬКО .png
+//    TODO: when saving images --> use ONLY .png
     private static final FileFilter filter = new FileNameExtensionFilter("Image file filter", "png", "bmp");
 
     private final BufferedImage image;
@@ -94,7 +94,7 @@ public class ImageFileFrame extends FileFrame {
         BufferedImage inputPicture;
         try {
             if (bytes.length == 0) {
-                throw new IOException("Входной массив пуст");
+                throw new IOException("Input array is empty");
             }
             inputPicture = ImageIO.read(inputStream);
         } catch (IOException e) {
@@ -122,7 +122,7 @@ public class ImageFileFrame extends FileFrame {
         byte[] content = readBytesFromFile(file);
         ImageFileFrame frame = new ImageFileFrame(toImage(content), name, format);
         if (frame.image.getWidth() * frame.image.getHeight() > 100000) {
-            JOptionPane.showMessageDialog(frame, "При выборе изображения >100K байт без сжатия обработка может быть медленной.");
+            JOptionPane.showMessageDialog(frame, "Processing may be slow when an uncompressed image larger than 100K bytes is selected.");
         }
         if (addSource) {
             frame.backup = file;

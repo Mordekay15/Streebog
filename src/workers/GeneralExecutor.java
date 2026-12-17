@@ -44,7 +44,7 @@ public class GeneralExecutor extends SwingWorker<byte[], Object> {
 //        try {
 //            byte[] result = this.get();
 //            if (result == null) {
-//                JOptionPane.showMessageDialog(parent, process + " не удалось", "Выполнение невозможно", JOptionPane.ERROR_MESSAGE);
+//                JOptionPane.showMessageDialog(parent, process + " failed", "Execution failed", JOptionPane.ERROR_MESSAGE);
 //            } else {
 //                FileFrame frame = callback.apply(result);
 //                if (frame != null) {
@@ -62,7 +62,7 @@ public class GeneralExecutor extends SwingWorker<byte[], Object> {
         try {
             byte[] result = this.get();
             if (result == null) {
-                JOptionPane.showMessageDialog(parent, process + " не удалось", "Выполнение невозможно", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(parent, process + " failed", "Execution failed", JOptionPane.ERROR_MESSAGE);
             } else {
                 FileFrame frame = callback.apply(result);
                 if (frame != null) {
@@ -74,12 +74,12 @@ public class GeneralExecutor extends SwingWorker<byte[], Object> {
         } catch (ExecutionException e) {
             if (e.getMessage() == null && e.getMessage().contains("selected")) {
                 System.out.println(e.getMessage().length());
-                JOptionPane.showMessageDialog(parent, process + " " + e, "Выполнение невозможно", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(parent, process + " " + e, "Execution failed", JOptionPane.ERROR_MESSAGE);
             }
             if (e.getMessage() != null && !e.getMessage().contains("algorithm")) {
-                JOptionPane.showMessageDialog(parent, process + " невозможно, потому что файл данных не выбран", "Выполнение невозможно", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(parent, process + " is impossible because no data file is selected", "Execution failed", JOptionPane.ERROR_MESSAGE);
             }
-//            JOptionPane.showMessageDialog(parent, process + " " + e, "Выполнение невозможно", JOptionPane.ERROR_MESSAGE);
+//            JOptionPane.showMessageDialog(parent, process + " " + e, "Execution failed", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

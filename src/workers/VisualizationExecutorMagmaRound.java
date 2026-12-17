@@ -20,7 +20,7 @@ public class VisualizationExecutorMagmaRound extends SwingWorker<byte[], Object>
         this.algorithm = algorithm;
         this.data = data;
 
-        this.dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(parentComponent), "Зашифрование...");
+        this.dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(parentComponent), "Encrypting...");
         JProgressBar progressBar = new JProgressBar(JProgressBar.HORIZONTAL);
         progressBar.setIndeterminate(true);
         dialog.setLayout(new FlowLayout(FlowLayout.LEFT));
@@ -44,7 +44,7 @@ public class VisualizationExecutorMagmaRound extends SwingWorker<byte[], Object>
         try {
             byte[] result = this.get();
             if (result == null) {
-                JOptionPane.showMessageDialog(parent, "Выполнение невозможно", "Выполнение невозможно", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(parent, "Execution failed", "Execution failed", JOptionPane.ERROR_MESSAGE);
             } else {
                 String block = String.valueOf(Conversions.hex(data));
                 String key = String.valueOf(Conversions.hex(algorithm.getKey()));

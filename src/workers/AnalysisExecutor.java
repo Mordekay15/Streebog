@@ -22,7 +22,7 @@ public class AnalysisExecutor extends SwingWorker<byte[], Object> {
         this.analysis = analysis;
         this.data = data;
         this.parent = parentComponent;
-        this.monitor = new ProgressMonitor(parentComponent, "Перебор всех возможных вариантов", "", 0, 100);
+        this.monitor = new ProgressMonitor(parentComponent, "Trying all possible options", "", 0, 100);
         this.callback = callback;
     }
 
@@ -36,9 +36,9 @@ public class AnalysisExecutor extends SwingWorker<byte[], Object> {
             current.set(new Date());
             long elapsed = current.get().getTime() - init.getTime();
             monitor.setProgress((int) (progress * 100));
-            monitor.setNote("Примерное время проверки всех вариантов: " + formatter.format(new Date((long) (init.getTime() + elapsed / progress))));
+            monitor.setNote("Estimated time to check all options: " + formatter.format(new Date((long) (init.getTime() + elapsed / progress))));
             start.set(current.get());
-            if (monitor.isCanceled()) throw new RuntimeException("Анализ атаки грубой силы отменен");
+            if (monitor.isCanceled()) throw new RuntimeException("Brute-force attack analysis cancelled");
         });
     }
 
@@ -47,7 +47,7 @@ public class AnalysisExecutor extends SwingWorker<byte[], Object> {
         try {
             byte[] result = get();
             if (result == null)
-                JOptionPane.showMessageDialog(parent, "Корректный вариант расшифровки не найден", "Анализ атаки грубой силы провален", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(parent, "No valid decryption found", "Brute-force attack analysis failed", JOptionPane.ERROR_MESSAGE);
             else {
                 FileFrame frame = callback.apply(result);
                 if (frame != null) frame.display(parent);

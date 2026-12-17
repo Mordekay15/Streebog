@@ -20,7 +20,7 @@ public class VisualizationStreebogExecutor extends SwingWorker<byte[], Object> {
         this.streebog = streebog;
         this.data = data;
 
-        this.dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(parentComponent), "Хеширование");
+        this.dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(parentComponent), "Hashing");
 
         JProgressBar progressBar = new JProgressBar(JProgressBar.HORIZONTAL);
         progressBar.setIndeterminate(true);
@@ -42,7 +42,7 @@ public class VisualizationStreebogExecutor extends SwingWorker<byte[], Object> {
         try {
             byte[] result = this.get();
             if (result == null) {
-                JOptionPane.showMessageDialog(parent, "Выполнение невозможно", "Выполнение невозможно", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(parent, "Execution failed", "Execution failed", JOptionPane.ERROR_MESSAGE);
             } else {
                 //String key = String.valueOf(Conversions.hex(algorithm.getKey()));
                 //VisualizationExpandKey visExpKey = new VisualizationExpandKey(parent, algorithm.getCipher().getState(), result, key, algorithm.getKey());

@@ -69,7 +69,7 @@ public class TextFileFrame extends FileFrame {
     // TODO: main
     private static TextFileFrame createFromFile(Path file, String name, boolean addSource) {
         byte[] content = readBytesFromFile(file);
-        if (content.length == 0) content = Conversions.raw(String.format("Не удалось прочитать файл '%s'", file.toAbsolutePath()));
+        if (content.length == 0) content = Conversions.raw(String.format("Failed to read file '%s'", file.toAbsolutePath()));
         TextFileFrame frame = new TextFileFrame(content, name);
         if (addSource) frame.backup = file;
         return frame;

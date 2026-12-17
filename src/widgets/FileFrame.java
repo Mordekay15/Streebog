@@ -62,7 +62,7 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
 
     protected static File pickFile(FileFilter filter, Component parent) {
         JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setDialogTitle("Выберите файл, который нужно открыть");
+        fileChooser.setDialogTitle("Select a file to open");
         if (filter != null) {
             fileChooser.setFileFilter(filter);
         }
@@ -147,28 +147,28 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
         }
     }
 
-//    TODO: предыдущий вариант (изначальный вариант (с сохранением с новым именем))
+//    TODO: previous version (original version (saving with a new name))
 
 //    private void save() throws IOException {
 //        if (backup == null || !Files.isWritable(backup)) {
 //            JFileChooser fileChooser = new JFileChooser();
-//            fileChooser.setDialogTitle("Выберите место для сохранения файла");
+//            fileChooser.setDialogTitle("Choose where to save the file");
 //            fileChooser.setApproveButtonText("Save file");
 //            fileChooser.setSelectedFile(Path.of(System.getProperty("user.home"), this.name).toFile());
 //            int result = fileChooser.showOpenDialog(this);
 //            if (result == JFileChooser.APPROVE_OPTION) {
 //                backup = fileChooser.getSelectedFile().toPath();
-//            } else throw new IOException("Файл не выбран");
+//            } else throw new IOException("No file selected");
 //        }
 //        if (Files.isWritable(backup)) {
 //            Files.write(backup, getAllByteContent());
-//        } else throw new IOException("Файл невозможно записать");
+//        } else throw new IOException("The file cannot be written");
 //    }
 
-//    TODO: основной вариант сохранения (сделанный)
+//    TODO: main save version (implemented)
     private void save() throws IOException {
         JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setDialogTitle("Выберите место для сохранения файла");
+        fileChooser.setDialogTitle("Choose where to save the file");
         fileChooser.setApproveButtonText("Save file");
 
         int result = fileChooser.showSaveDialog(this);
@@ -183,7 +183,7 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
             backup = newFile.toPath();
             Files.write(backup, getAllByteContent());
         } else {
-            throw new IOException("Файл не выбран");
+            throw new IOException("No file selected");
         }
     }
 
@@ -211,7 +211,7 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
         } catch (PropertyVetoException e) {
             throw new RuntimeException(e);
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Файл невозможно сохранить\n" + ex.getMessage());
+            JOptionPane.showMessageDialog(this, "The file cannot be saved\n" + ex.getMessage());
         }
     }
 
@@ -226,7 +226,7 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
             return;
         }
 
-        int close = JOptionPane.showConfirmDialog(this, "Сохранить файл перед закрытием?", "Сохранить файл", JOptionPane.YES_NO_OPTION);
+        int close = JOptionPane.showConfirmDialog(this, "Save the file before closing?", "Save file", JOptionPane.YES_NO_OPTION);
         if (close == JOptionPane.NO_OPTION) {
             dispose();
             return;
@@ -236,7 +236,7 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
             save();
             dispose();
         } catch (IOException ex) {
-            int closeForce = JOptionPane.showConfirmDialog(this, ex, "Закрыть в любом случае", JOptionPane.YES_NO_OPTION);
+            int closeForce = JOptionPane.showConfirmDialog(this, ex, "Close anyway", JOptionPane.YES_NO_OPTION);
             if (closeForce == JOptionPane.YES_OPTION) {
                 dispose();
             }
