@@ -28,7 +28,6 @@ public final class LangDetector {
     private static final int MAX_UNPRINTABLE_PERCENT = 5;
     private static final Set<Language> SUPPORTED_LANGUAGES = Set.of(Language.RUSSIAN, Language.ENGLISH);
     private static final LanguageDetector detector = LanguageDetectorBuilder.fromAllLanguages().build();
-    private static final Map<String, Double> russian = readCharMapFromResources(Language.RUSSIAN.name().toLowerCase());
     private static final Map<String, Double> english = readCharMapFromResources(Language.ENGLISH.name().toLowerCase());
 
     private static Map<String, Double> readCharMapFromResources(String language) {
@@ -111,9 +110,8 @@ public final class LangDetector {
         if (isNonPrintable(encoded)) {
             return null;
         }
-        else if (proveLanguageAffinity(russian, encoded)) {
-            return Language.RUSSIAN.name();
-        }
+        // Only English has a letter-frequency table; Russian (and English the test misses)
+        // is recognised by the lingua language model below.
         else if (proveLanguageAffinity(english, encoded)) {
             return Language.ENGLISH.name();
         }

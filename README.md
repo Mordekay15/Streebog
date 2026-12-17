@@ -151,7 +151,7 @@ src/
 ├── analysis/                # Key-space search, language detection, statistics
 ├── ciphers/                 # Cipher base class, Kuznyechik, Magma
 ├── hashfunctions/           # HashFunction base class, Streebog
-├── languages/               # Letter-frequency tables (english.json, russian.json)
+├── languages/               # English letter-frequency table (english.json)
 │                            # used by the analysis to recognise plaintext
 ├── mac/                     # HMAC over Streebog
 ├── statement/               # State / StateManager — records intermediate
