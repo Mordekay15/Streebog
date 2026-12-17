@@ -59,12 +59,26 @@ public class MenuItemConstructor {
         });
     }
 
+    // JDesktopPane keeps returning a frame as "selected" after it has been closed, so ignore closed frames.
+    private FileFrame selectedFile() {
+        JInternalFrame frame = target.getSelectedFrame();
+        if (frame == null || frame.isClosed() || frame.getParent() == null) {
+            return null;
+        }
+        return (FileFrame) frame;
+    }
+
     private JMenuItem encodeItem(String name, AlgorithmHolder holder) {
         return new JMenuItem(new AbstractAction(name) {
             @Override
             public void actionPerformed(ActionEvent ae) {
-                FileFrame selected = (FileFrame) target.getSelectedFrame();
+                FileFrame selected = selectedFile();
+                if (selected == null) {
+                    GeneralExecutor.showNoFileSelected(target, "Encryption");
+                    return;
+                }
                 Algorithm algorithm = InputDialogConstructor.get(target).algorithmDialog(holder);
+                if (algorithm == null) return;
                 GeneralExecutor executor = new GeneralExecutor(target, "Encryption",
                         () -> algorithm.encrypt(selected.getByteContent()),
                         (byte[] value) -> selected.process(value, "encrypted"));
@@ -77,8 +91,13 @@ public class MenuItemConstructor {
         return new JMenuItem(new AbstractAction(name) {
             @Override
             public void actionPerformed(ActionEvent ae) {
-                FileFrame selected = (FileFrame) target.getSelectedFrame();
+                FileFrame selected = selectedFile();
+                if (selected == null) {
+                    GeneralExecutor.showNoFileSelected(target, "Decryption");
+                    return;
+                }
                 Algorithm algorithm = InputDialogConstructor.get(target).algorithmDialog(holder);
+                if (algorithm == null) return;
                 GeneralExecutor executor = new GeneralExecutor(target, "Decryption",
                         () -> algorithm.decrypt(selected.getByteContent()),
                         (byte[] value) -> selected.process(value, "decrypted"));
@@ -95,8 +114,13 @@ public class MenuItemConstructor {
         return new JMenuItem(new AbstractAction(name) {
             @Override
             public void actionPerformed(ActionEvent ae) {
-                FileFrame selected = (FileFrame) target.getSelectedFrame();
+                FileFrame selected = selectedFile();
+                if (selected == null) {
+                    GeneralExecutor.showNoFileSelected(target, "MAC Generation");
+                    return;
+                }
                 MAC mac = InputDialogConstructor.get(target).macDialog(holder);
+                if (mac == null) return;
                 GeneralExecutor executor = new GeneralExecutor(target, "MAC Generation",
                         () -> mac.subscribe(selected.getByteContent()),
                         (byte[] value) -> selected.process(value, "subscribed"));
@@ -109,8 +133,13 @@ public class MenuItemConstructor {
         return new JMenuItem(new AbstractAction(name) {
             @Override
             public void actionPerformed(ActionEvent ae) {
-                FileFrame selected = (FileFrame) target.getSelectedFrame();
+                FileFrame selected = selectedFile();
+                if (selected == null) {
+                    GeneralExecutor.showNoFileSelected(target, "Analysis");
+                    return;
+                }
                 Analysis analysis = InputDialogConstructor.get(target).analysisDialog(holder);
+                if (analysis == null) return;
                 AnalysisExecutor executor = new AnalysisExecutor(analysis, selected.getByteContent(), target, (byte[] key) -> {
                     Algorithm algo = holder.instantiate(key, analysis.initialVector, analysis.padding);
                     return selected.process(algo.decrypt(selected.getByteContent()), "analyzed");
@@ -180,7 +209,11 @@ public class MenuItemConstructor {
         return new JMenuItem(new AbstractAction(name) {
             @Override
             public void actionPerformed(ActionEvent ae) {
-                FileFrame selected = (FileFrame) target.getSelectedFrame();
+                FileFrame selected = selectedFile();
+                if (selected == null) {
+                    GeneralExecutor.showNoFileSelected(target, "Hashing");
+                    return;
+                }
 
                 HashFunction streebog = hashfunction.instantiate(length);//= new Streebog(length);
                 GeneralExecutor executor;
@@ -203,7 +236,11 @@ public class MenuItemConstructor {
         return new JMenuItem(new AbstractAction(name) {
             @Override
             public void actionPerformed(ActionEvent ae) {
-                FileFrame selected = (FileFrame) target.getSelectedFrame();
+                FileFrame selected = selectedFile();
+                if (selected == null) {
+                    GeneralExecutor.showNoFileSelected(target, "Hashing");
+                    return;
+                }
                 HashFunction streebog = hashfunction.instantiateWithState(length);
                 VisualizationStreebogExecutor executor;
                 if(length == 256) {
@@ -221,10 +258,15 @@ public class MenuItemConstructor {
         return new JMenuItem(new AbstractAction(name) {
             @Override
             public void actionPerformed(ActionEvent ae) {
-                FileFrame selected = (FileFrame) target.getSelectedFrame();
+                FileFrame selected = selectedFile();
+                if (selected == null) {
+                    GeneralExecutor.showNoFileSelected(target, "HMAC-256");
+                    return;
+                }
 
                 Streebog streebog = new Streebog(length);
                 HMAC hmac = InputDialogConstructor.get(target).hmacDialog(streebog, selected.getByteContent());
+                if (hmac == null) return;
                 GeneralExecutor executor = new GeneralExecutor(target, "HMAC-256",
                         hmac::computeHMAC, (byte[] value) -> selected.process(value, "HMAC-256"));
                 executor.execute();

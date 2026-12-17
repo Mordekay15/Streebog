@@ -1,4 +1,4 @@
-# Litorea
+# LitoreR
 
 > An educational desktop application for exploring the Russian national
 > cryptographic standards — **Kuznyechik**, **Magma**, and **Streebog** —
@@ -28,7 +28,7 @@
 
 ## About
 
-**Litorea** is a Java Swing application built as a learning tool for
+**LitoreR** is a Java Swing application built as a learning tool for
 cryptography. Instead of treating ciphers as black boxes, it lets you walk
 through them round by round: expand a key and watch each round key appear,
 step forward and backward through a Feistel network, or follow a message
@@ -151,6 +151,8 @@ src/
 ├── analysis/                # Key-space search, language detection, statistics
 ├── ciphers/                 # Cipher base class, Kuznyechik, Magma
 ├── hashfunctions/           # HashFunction base class, Streebog
+├── languages/               # Letter-frequency tables (english.json, russian.json)
+│                            # used by the analysis to recognise plaintext
 ├── mac/                     # HMAC over Streebog
 ├── statement/               # State / StateManager — records intermediate
 │                            # values so visualizations can replay them
@@ -195,21 +197,28 @@ vendored in this repository**. You will need them on the classpath:
 
 ### Build & Run
 
-Place the dependency JARs in a `lib/` directory, then:
+Place the dependency JARs in a `lib/` directory, then compile, copy the
+`languages/` resources next to the classes (the analysis loads them from the
+classpath), and run:
 
 **Linux / macOS**
 
 ```bash
-javac -encoding cp1251 -cp "lib/*" -d out $(find src -name '*.java')
+javac -encoding UTF-8 -cp "lib/*" -d out $(find src -name '*.java')
+cp -r src/languages out/
 java -cp "out:lib/*" App
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-javac -encoding cp1251 -cp "lib/*" -d out (Get-ChildItem -Recurse -Filter *.java src | % FullName)
+javac -encoding UTF-8 -cp "lib/*" -d out (Get-ChildItem -Recurse -Filter *.java src | % FullName)
+Copy-Item -Recurse src/languages out/
 java -cp "out;lib/*" App
 ```
+
+IntelliJ IDEA copies `src/languages/` to the output automatically when `src` is
+a source root.
 
 The main window opens at a minimum size of 800×600.
 

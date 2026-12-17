@@ -31,7 +31,7 @@ public class MainWindow extends JFrame {
 
     public MainWindow(String name, CipherHolder... holders) {
 //        super(String.format("%s", Arrays.stream(holders).map(CipherHolder::getName).collect(Collectors.joining(", "))));
-        super("Litorea");
+        super("LitoreR");
         ciphers = Arrays.stream(holders).collect(Collectors.toList());
 
 

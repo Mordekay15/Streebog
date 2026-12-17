@@ -17,7 +17,7 @@ public class App {
     public static void main(String[] args) {
         //Locale.setDefault(new Locale("ru", "RU"));
         CipherHolder[] ciphers = new CipherHolder[] {new CipherHolder(Kuznyechik.class), new CipherHolder(Magma.class)};
-        MainWindow window = new MainWindow("Litorea", ciphers);
+        MainWindow window = new MainWindow("LitoreR", ciphers);
         SwingUtilities.invokeLater(() -> window.display(800, 600));
 
 //        String message = "The Java platform strongly emphasizes security, including language safety, cryptography, public key infrastructure, authentication, secure communication, and access control. The JCA is a major piece of the platform, and contains a \"provider\" architecture and a set of APIs for digital signatures, message digests (hashes), certificates and certificate validation, encryption (symmetric/asymmetric block/stream ciphers), key generation and management, and secure random number generation, to name a few.";
