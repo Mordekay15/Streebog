@@ -31,7 +31,7 @@ public class RetroWindow extends JInternalFrame {
     public RetroWindow(Component owner, String title) {
         super(title, true, true, true, true);
         desktop = owner instanceof JDesktopPane d ? d : (JDesktopPane) SwingUtilities.getAncestorOfClass(JDesktopPane.class, owner);
-        setFrameIcon(PixelIcons.get(PixelIcons.MONITOR));
+        setFrameIcon(HudIcons.get(HudIcons.MONITOR));
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
     }
 

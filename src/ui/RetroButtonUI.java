@@ -10,11 +10,11 @@ import static ui.Retro.*;
 
 
 /**
- * Windows 95/98 push and toggle buttons: grey face, 3D edges, a dotted focus rectangle,
- * embossed text when disabled, a dithered face for toggle buttons that are down.
+ * HUD push and toggle buttons: capitals on a dark face with a thin outline, an amber glow
+ * under the mouse and a solid amber face while pressed (or while a toggle is down).
  */
 public class RetroButtonUI extends BasicButtonUI {
-    /** Client property: a flat toolbar button that only shows an edge under the mouse. */
+    /** Client property: a flat toolbar button that only shows brackets under the mouse. */
     public static final String FLAT = "retro.flat";
 
     private static final RetroButtonUI INSTANCE = new RetroButtonUI();
@@ -30,7 +30,7 @@ public class RetroButtonUI extends BasicButtonUI {
     public static void makeFlat(AbstractButton b) {
         b.putClientProperty(FLAT, Boolean.TRUE);
         b.updateUI();
-        b.setBorder(BorderFactory.createCompoundBorder(new Bevel.ButtonBorder(), null));
+        b.setBorder(BorderFactory.createCompoundBorder(new Hud.ButtonBorder(), null));
         b.setFocusable(false);
     }
 
@@ -38,73 +38,73 @@ public class RetroButtonUI extends BasicButtonUI {
         return Boolean.TRUE.equals(b.getClientProperty(FLAT));
     }
 
+    private static boolean lit(AbstractButton b) {
+        ButtonModel m = b.getModel();
+        return b.isEnabled() && ((m.isArmed() && m.isPressed()) || (b instanceof JToggleButton && m.isSelected()));
+    }
+
     @Override
     protected void installDefaults(AbstractButton b) {
         super.installDefaults(b);
         b.setRolloverEnabled(true);
-        b.setOpaque(!isFlat(b));
+        b.setOpaque(false);
     }
 
     @Override
     public void update(Graphics g, JComponent c) {
         AbstractButton b = (AbstractButton) c;
-        if (b.isContentAreaFilled() && (b.isOpaque() || isFlat(b))) {
-            g.setColor(b.getBackground());
-            g.fillRect(0, 0, c.getWidth(), c.getHeight());
-            if (b instanceof JToggleButton && b.getModel().isSelected() && !b.getModel().isPressed()) {
-                dither(g, 2, 2, c.getWidth() - 4, c.getHeight() - 4);
+        if (b.isContentAreaFilled()) {
+            ButtonModel m = b.getModel();
+            int w = c.getWidth(), h = c.getHeight();
+            if (lit(b)) {
+                g.setColor(isFlat(b) && !m.isPressed() ? GLOW : AMBER);
+                g.fillRect(0, 0, w, h);
+            } else if (m.isRollover() && b.isEnabled()) {
+                g.setColor(GLOW);
+                g.fillRect(0, 0, w, h);
+            } else if (!isFlat(b) && !(b.getParent() instanceof JToolBar)) {
+                Color bg = b.getBackground();
+                g.setColor(bg == null || bg instanceof javax.swing.plaf.UIResource ? SCREEN : bg);
+                g.fillRect(0, 0, w, h);
+            }
+            if (b instanceof JToggleButton && m.isSelected() && isFlat(b)) {
+                g.setColor(AMBER);
+                g.fillRect(2, h - 2, w - 4, 2);
             }
         }
         paint(g, c);
-    }
-
-    /** The checkered face of a toggle button that stays pressed. */
-    static void dither(Graphics g, int x, int y, int w, int h) {
-        g.setColor(HIGHLIGHT);
-        for (int j = y; j < y + h; j++) {
-            for (int i = x + ((j + x) & 1); i < x + w; i += 2) {
-                g.drawLine(i, j, i, j);
-            }
-        }
     }
 
     @Override
     protected void paintText(Graphics g, AbstractButton b, Rectangle textRect, String text) {
         FontMetrics fm = g.getFontMetrics();
         int mnemonic = b.getDisplayedMnemonicIndex();
-        if (b.isEnabled()) {
-            g.setColor(b.getForeground());
-            BasicGraphicsUtils.drawStringUnderlineCharAt(b, (Graphics2D) g, text, mnemonic, textRect.x, textRect.y + fm.getAscent());
-        } else {
-            g.setColor(HIGHLIGHT);
-            BasicGraphicsUtils.drawStringUnderlineCharAt(b, (Graphics2D) g, text, mnemonic, textRect.x + 1, textRect.y + fm.getAscent() + 1);
-            g.setColor(SHADOW);
-            BasicGraphicsUtils.drawStringUnderlineCharAt(b, (Graphics2D) g, text, mnemonic, textRect.x, textRect.y + fm.getAscent());
-        }
+        Color fg = b.getForeground();
+        if (!b.isEnabled()) fg = DISABLED;
+        else if (lit(b) && !(isFlat(b) && !b.getModel().isPressed())) fg = BG;
+        else if (fg == null || fg instanceof javax.swing.plaf.UIResource) fg = b.getModel().isRollover() ? AMBER_BRIGHT : AMBER;
+        g.setColor(fg);
+        BasicGraphicsUtils.drawStringUnderlineCharAt(b, (Graphics2D) g, Hud.caps(text), mnemonic, textRect.x, textRect.y + fm.getAscent());
     }
 
     @Override
     protected void paintFocus(Graphics g, AbstractButton b, Rectangle viewRect, Rectangle textRect, Rectangle iconRect) {
-        if (isFlat(b) || !b.isFocusPainted()) return;
-        g.setColor(DARK);
-        Rectangle r = viewRect;
-        BasicGraphicsUtils.drawDashedRect(g, r.x + 1, r.y + 1, r.width - 2, r.height - 2);
+        // The border draws corner brackets around the focused button.
+    }
+
+    @Override
+    protected void paintButtonPressed(Graphics g, AbstractButton b) {
+        // update() fills the face.
     }
 
     @Override
     public Dimension getPreferredSize(JComponent c) {
         Dimension d = super.getPreferredSize(c);
         AbstractButton b = (AbstractButton) c;
-        // Classic dialog buttons are at least 75x23 pixels.
         if (d != null && !isFlat(b) && b.getText() != null && !b.getText().isEmpty() && !(b.getParent() instanceof JToolBar)) {
-            d.width = Math.max(d.width, 75);
-            d.height = Math.max(d.height, 23);
+            d.width = Math.max(d.width, 84);
+            d.height = Math.max(d.height, 26);
         }
         return d;
-    }
-
-    @Override
-    protected void paintButtonPressed(Graphics g, AbstractButton b) {
-        // The face does not change colour; the border and the 1px text shift show the press.
     }
 }

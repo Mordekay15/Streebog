@@ -63,8 +63,8 @@ public class VisualizationStreebog extends RetroWindow {
     //byte[] null_arr = new byte[64];
     //private String str_afterXOR, str_afterS, str_afterP, str_afterL, str_afterE, str_afterXOR1;
     Color customBlue = Retro.RESULT;
-    Color customDarkBlue = Retro.TEAL;
-    Color highlightColor = new Color(0xA6CAF0);
+    Color customDarkBlue = Retro.AMBER;
+    Color highlightColor = Retro.GLOW;
 
     public VisualizationStreebog(JDesktopPane parent, State state, byte[] result) {
         super(parent, "Streebog Hash Function Visualization");
@@ -109,9 +109,9 @@ public class VisualizationStreebog extends RetroWindow {
         nextButton.addActionListener(e -> showPanel("initPanel"));
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.add(nextButton);
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(Retro.SCREEN);
         startPanel.add(buttonPanel, BorderLayout.SOUTH);
-        startPanel.setBackground(Color.WHITE);
+        startPanel.setBackground(Retro.SCREEN);
 
         getContentPane().add(startPanel, "startPanel");
     }
@@ -119,17 +119,17 @@ public class VisualizationStreebog extends RetroWindow {
 
     private void init_screen_1stage() {
         initPanel = new JPanel(new BorderLayout());
-        initPanel.setBackground(Color.WHITE);
+        initPanel.setBackground(Retro.SCREEN);
         initPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JLabel resultLabel = new JLabel();
-        resultLabel.setText(String.format("<html><h1 style='font-family:Arial;'>Stage 1. Initialization</h1>Since the requested hash length is <span style" +
-                "='font-weight:bold;font-size:14px;font-family:Arial;'> %d </span>, the hash code after initialization " +
-                "looks as follows: <br/><br/><span style='color:#2E88A6; font-size:14px;font-family:Arial;'>%s</span></html>", 256, Conversions.hex(stateList.get(1).getAfter())));//Arrays.toString(stateList.get(1).getAfter()).replaceAll("[\\[\\]]", "")));
+        resultLabel.setText(String.format("<html><h1>Stage 1. Initialization</h1>Since the requested hash length is <span style" +
+                "='font-weight:bold;font-size:14px;'> %d </span>, the hash code after initialization " +
+                "looks as follows: <br/><br/><span style='color:#7CF29C; font-size:14px;'>%s</span></html>", 256, Conversions.hex(stateList.get(1).getAfter())));//Arrays.toString(stateList.get(1).getAfter()).replaceAll("[\\[\\]]", "")));
         initPanel.add(resultLabel, BorderLayout.NORTH);
 
         JPanel buttonPanel = add_buttons("stage2Panel", "startPanel");
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(Retro.SCREEN);
         initPanel.add(buttonPanel, BorderLayout.SOUTH);
 
         getContentPane().add(initPanel, "initPanel");
@@ -154,7 +154,7 @@ public class VisualizationStreebog extends RetroWindow {
 
     private void screen_2stage() {
         stage2Panel = new JPanel(new BorderLayout());
-        stage2Panel.setBackground(Color.WHITE);
+        stage2Panel.setBackground(Retro.SCREEN);
         stage2Panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JLabel stage2 = new JLabel("<html><body style='font-size:14px;'><h1>Stage 2</h1>" +
@@ -171,7 +171,7 @@ public class VisualizationStreebog extends RetroWindow {
         stage2Panel.add(stage2, BorderLayout.NORTH);
 
         JPanel buttonPanel = add_buttons("GPanel", "initPanel");
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(Retro.SCREEN);
         stage2Panel.add(buttonPanel, BorderLayout.SOUTH);
 
         getContentPane().add(stage2Panel, "stage2Panel");
@@ -179,13 +179,13 @@ public class VisualizationStreebog extends RetroWindow {
 
     void screen_G(){
         GPanel.setLayout(null);
-        GPanel.setBackground(Color.WHITE);
+        GPanel.setBackground(Retro.SCREEN);
 
-        this.h.setText(String.format(html_text, 200, 10, "Hash: <br/>"+Conversions.hex(stateList.get(3).getBefore())));
-        this.N.setText(String.format(html_text, 180, 9, "N: "+ Conversions.hex(stateList.get(3).getAdditional())));
-        this.v_512.setText(String.format(html_text, 180, 9, "512: "+Conversions.hex(stateList.get(10).getAdditional())));
-        this.sigma.setText(String.format(html_text, 190, 9, "Sigma: "+ Conversions.hex(stateList.get(11).getBefore())));
-        this.m.setText(String.format(html_text, 190, 9, "Data: "+Conversions.hex(stateList.get(2).getBefore())));
+        this.h.setText(String.format(html_text, 200, 8, "Hash: <br/>"+Conversions.hex(stateList.get(3).getBefore())));
+        this.N.setText(String.format(html_text, 180, 8, "N: "+ Conversions.hex(stateList.get(3).getAdditional())));
+        this.v_512.setText(String.format(html_text, 180, 8, "512: "+Conversions.hex(stateList.get(10).getAdditional())));
+        this.sigma.setText(String.format(html_text, 190, 8, "Sigma: "+ Conversions.hex(stateList.get(11).getBefore())));
+        this.m.setText(String.format(html_text, 190, 8, "Data: "+Conversions.hex(stateList.get(2).getBefore())));
 
         this.stage_number.setFont(Retro.font(Font.BOLD, 23));
         this.stage_number.setText("Stage 2");
@@ -316,16 +316,16 @@ public class VisualizationStreebog extends RetroWindow {
 
     private void final_screen(){
         finalPanel = new JPanel(new BorderLayout());
-        finalPanel.setBackground(Color.WHITE);
+        finalPanel.setBackground(Retro.SCREEN);
         finalPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JLabel resultLabel = new JLabel();
         resultLabel.setText(String.format("<html><h1>Hashing result</h1>The hash code is as follows: <br/><br/>" +
-                "<span style='color:#2E88A6; font-size:14px;'>%s</span></html>", Conversions.hex(stateList.get(stateList.size()-1).getAfter())));
+                "<span style='color:#7CF29C; font-size:14px;'>%s</span></html>", Conversions.hex(stateList.get(stateList.size()-1).getAfter())));
         finalPanel.add(resultLabel, BorderLayout.NORTH);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setBackground(Color.WHITE);
+        buttonPanel.setBackground(Retro.SCREEN);
         JButton prevButton = new JButton("Back to start");
         prevButton.addActionListener(e -> showPanel("startPanel"));
 
@@ -365,49 +365,49 @@ public class VisualizationStreebog extends RetroWindow {
                 } else {
                     highlight(this.afterSquare1, this.h);
                 }
-                this.afterXOR.setText(String.format(html_text,415, 9, Conversions.hex(current.getAfter())));
+                this.afterXOR.setText(String.format(html_text, 470, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterXOR);
                 break;
             case "S":
                 highlight(this.afterXOR);
-                this.afterS.setText(String.format(html_text,415, 9, Conversions.hex(current.getAfter())));
+                this.afterS.setText(String.format(html_text, 470, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterS);
                 break;
             case "P":
                 highlight(this.afterS);
-                this.afterP.setText(String.format(html_text,415, 9, Conversions.hex(current.getAfter())));
+                this.afterP.setText(String.format(html_text, 470, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterP);
                 break;
             case "L":
                 highlight(this.afterP);
                 //str_key = Conversions.hex(current.getAfter());
-                this.afterL.setText(String.format(html_text,415, 9, Conversions.hex(current.getAfter())));
+                this.afterL.setText(String.format(html_text, 470, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterL);
                 break;
             case "E":
                 //str_afterE = Conversions.hex(current.getAfter());
                 highlight(this.afterL);
-                this.afterE.setText(String.format(html_text,415, 9, Conversions.hex(current.getAfter())));
+                this.afterE.setText(String.format(html_text, 470, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterE);
                 break;
             case "XOR_h":
                 highlight(this.h, this.afterE);
-                this.afterXOR1.setText(String.format(html_text,415, 9, Conversions.hex(current.getAfter())));
+                this.afterXOR1.setText(String.format(html_text, 470, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterXOR1);
                 break;
             case "XOR_m":
                 highlight(this.afterXOR1, this.m);
-                this.afterXOR1.setText(String.format(html_text,415, 9, Conversions.hex(current.getAfter())));
+                this.afterXOR1.setText(String.format(html_text, 470, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterXOR1);
                 break;
             case "512_1":
                 highlight(this.N,this.v_512);
-                this.afterSquare1.setText(String.format(html_text, 415, 9, Conversions.hex(current.getAfter())));
+                this.afterSquare1.setText(String.format(html_text, 470, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterSquare1);
                 break;
             case "512_2":
                 highlight(this.m, this.sigma);
-                this.afterSquare2.setText(String.format(html_text, 190, 9, Conversions.hex(current.getAfter())));
+                this.afterSquare2.setText(String.format(html_text, 190, 8, Conversions.hex(current.getAfter())));
                 highlight(this.afterSquare2);
                 break;
             case "G":
@@ -418,11 +418,11 @@ public class VisualizationStreebog extends RetroWindow {
                 this.afterE.setText(null);
                 this.afterXOR1.setText(null);
 
-                this.h.setText(String.format(html_text, 190, 9, "Hash:<br/>" + Conversions.hex(stateList.get(countG+1).getBefore())));
-                this.N.setText(String.format(html_text, 180, 9, "N: " + Conversions.hex(stateList.get(countG+1).getAdditional())));
+                this.h.setText(String.format(html_text, 190, 8, "Hash:<br/>" + Conversions.hex(stateList.get(countG+1).getBefore())));
+                this.N.setText(String.format(html_text, 180, 8, "N: " + Conversions.hex(stateList.get(countG+1).getAdditional())));
 
-                this.m.setText(String.format(html_text, 190, 9, "Data: "+Conversions.hex(current.getBefore())));
-                this.sigma.setText(String.format(html_text, 190, 9, "Sigma: " + Conversions.hex(stateList.get(countG+9).getBefore())));
+                this.m.setText(String.format(html_text, 190, 8, "Data: "+Conversions.hex(current.getBefore())));
+                this.sigma.setText(String.format(html_text, 190, 8, "Sigma: " + Conversions.hex(stateList.get(countG+9).getBefore())));
 
                 if(Objects.equals(current.getID(), "streebog_3")) {
                     this.stage_number.setText("Stage 3");
@@ -461,17 +461,17 @@ public class VisualizationStreebog extends RetroWindow {
                 this.afterXOR1.setText(null);
                 break;
             case "XOR_m":
-                this.afterXOR1.setText(String.format(html_text,415, 9, Conversions.hex(stateList.get(countG-1).getAfter())));
+                this.afterXOR1.setText(String.format(html_text, 470, 8, Conversions.hex(stateList.get(countG-1).getAfter())));
                 break;
             case "G":
-                this.afterXOR.setText(String.format(html_text,415, 9, Conversions.hex(stateList.get(countG-6).getAfter())));
-                this.afterS.setText(String.format(html_text,415, 9, Conversions.hex(stateList.get(countG-5).getAfter())));
-                this.afterP.setText(String.format(html_text,415, 9, Conversions.hex(stateList.get(countG-4).getAfter())));
-                this.afterL.setText(String.format(html_text,415, 9, Conversions.hex(stateList.get(countG-3).getAfter())));
-                //this.key.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:9px;'>Key:<br/>%s</div></html>"
+                this.afterXOR.setText(String.format(html_text, 470, 8, Conversions.hex(stateList.get(countG-6).getAfter())));
+                this.afterS.setText(String.format(html_text, 470, 8, Conversions.hex(stateList.get(countG-5).getAfter())));
+                this.afterP.setText(String.format(html_text, 470, 8, Conversions.hex(stateList.get(countG-4).getAfter())));
+                this.afterL.setText(String.format(html_text, 470, 8, Conversions.hex(stateList.get(countG-3).getAfter())));
+                //this.key.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:8px;'>Key:<br/>%s</div></html>"
                 //        , Conversions.hex(stateList.get(countG-3).getAfter())));
-                this.afterE.setText(String.format(html_text,415, 9, Conversions.hex(stateList.get(countG-2).getAfter())));
-                this.afterXOR1.setText(String.format(html_text,415, 9, Conversions.hex(stateList.get(countG).getAfter())));
+                this.afterE.setText(String.format(html_text, 470, 8, Conversions.hex(stateList.get(countG-2).getAfter())));
+                this.afterXOR1.setText(String.format(html_text, 470, 8, Conversions.hex(stateList.get(countG).getAfter())));
 
                 //str_h = Conversions.hex(stateList.get(countG-7).getBefore());
                 this.h.setText(String.format(html_text,200, 9, "Hash:<br/>" + Conversions.hex(stateList.get(countG-7).getBefore())));
@@ -480,7 +480,7 @@ public class VisualizationStreebog extends RetroWindow {
                 this.N.setText(String.format(html_text,200, 9, "N:<br/>" + Conversions.hex(stateList.get(countG-7).getAdditional())));
 
                 //str_m = Conversions.hex(stateList.get(countG-8).getBefore());
-                this.m.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:9px;'>Data:<br/>%s</div></html>"
+                this.m.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:8px;'>Data:<br/>%s</div></html>"
                         , Conversions.hex(stateList.get(countG-8).getBefore())));
                 if(Objects.equals(current.getID(), "streebog_3")) {
                     this.stage_number.setText("Stage 3");
@@ -511,15 +511,15 @@ public class VisualizationStreebog extends RetroWindow {
         this.afterXOR1.setText(null);
 
         //str_h = Conversions.hex(stateList.get(countG+1).getBefore());
-        this.h.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:9px;'>Hash:<br/>%s</div></html>"
+        this.h.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:8px;'>Hash:<br/>%s</div></html>"
                 , Conversions.hex(stateList.get(countG+1).getBefore())));
 
         //str_N = Conversions.hex(stateList.get(countG+1).getAdditional());
-        this.N.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:9px;'>N:<br/>%s</div></html>"
+        this.N.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:8px;'>N:<br/>%s</div></html>"
                 , Conversions.hex(stateList.get(countG+1).getAdditional())));
 
         //str_m = Conversions.hex(stateList.get(countG).getBefore());
-        this.m.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:9px;'>Data:<br/>%s</div></html>"
+        this.m.setText(String.format("<html><div style='width: 200px; padding: 6px;font-size:8px;'>Data:<br/>%s</div></html>"
                 , Conversions.hex(stateList.get(countG).getBefore())));
         if(Objects.equals(current.getID(), "streebog_3")) {
             this.stage_number.setText("Stage 3");

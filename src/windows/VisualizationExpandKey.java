@@ -112,9 +112,9 @@ public class VisualizationExpandKey extends RetroWindow {
         Font font = Retro.font(Font.BOLD, fontSize);
         stateList = createStateList(state);
         prevRound.setEnabled(false);
-        nextStep.setForeground(Retro.NAVY);
-        nextRound.setForeground(Retro.MAROON);
-        prevRound.setForeground(Retro.MAROON);
+        nextStep.setForeground(Retro.DATA);
+        nextRound.setForeground(Retro.HOT);
+        prevRound.setForeground(Retro.HOT);
 
         System.out.println("KEY[] MAIN:" + Arrays.toString(algorithmKey));
         System.out.println("KEY[] MAIN:" + Arrays.toString(Conversions.hex(key)));
@@ -188,7 +188,7 @@ public class VisualizationExpandKey extends RetroWindow {
         tree.setExpandsSelectedPaths(true);
 
         stageFeistel.setFont(font);
-        stageFeistel.setForeground(Retro.NAVY);
+        stageFeistel.setForeground(Retro.DATA);
 
         nextStep.addActionListener(e -> setCurrentIdNextStep(currentId + 1, key));
 //        prevStep.addActionListener(e -> setCurrentIdPrevStep(currentId - 1, key));
@@ -329,9 +329,9 @@ public class VisualizationExpandKey extends RetroWindow {
             @Override
             protected Void doInBackground() throws Exception {
                 int ms = 1000;
-                Style styleRed = getStyleText(textPaneXORResult, Retro.MAROON);
-                Style styleBlue = getStyleText(textPaneXORResult, Retro.NAVY);
-                Style styleBlack = getStyleText(textPaneXORResult, Color.BLACK);
+                Style styleRed = getStyleText(textPaneXORResult, Retro.HOT);
+                Style styleBlue = getStyleText(textPaneXORResult, Retro.DATA);
+                Style styleBlack = getStyleText(textPaneXORResult, Retro.INK);
 
                 nextStep.setEnabled(false);
                 nextRound.setEnabled(false);
@@ -397,9 +397,9 @@ public class VisualizationExpandKey extends RetroWindow {
             @Override
             protected Void doInBackground() throws Exception {
                 int ms = 700;
-                Style styleBlue = getStyleText(textPaneXORResult, Retro.NAVY);
-                Style styleRed = getStyleText(textPaneXORResult, Retro.MAROON);
-                Style styleBlack = getStyleText(textPaneXORResult, Color.BLACK);
+                Style styleBlue = getStyleText(textPaneXORResult, Retro.DATA);
+                Style styleRed = getStyleText(textPaneXORResult, Retro.HOT);
+                Style styleBlack = getStyleText(textPaneXORResult, Retro.INK);
                 nextStep.setEnabled(false);
 
                 textPaneXORResult.setText(null);
@@ -461,9 +461,9 @@ public class VisualizationExpandKey extends RetroWindow {
         textPaneAfterL.setText(null);
         textPaneAfterR.setText(null);
 //        stage.setText("Round #"+(roundIdx+1));
-        Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-        Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
-        Style styleBlue = getStyleText(textPaneIterKeyR, Retro.NAVY);
+        Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+        Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
+        Style styleBlue = getStyleText(textPaneIterKeyR, Retro.DATA);
         insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
         insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
         insertColorText(textPaneBeforeL, styleRed, "Round key 1\n");
@@ -570,7 +570,7 @@ public class VisualizationExpandKey extends RetroWindow {
 
     private void setCurrentIdNextStep(int id, String key) {
         SwingUtilities.invokeLater(() -> {
-            Style styleRed_ = getStyleText(textPaneXORConstant, Retro.MAROON);
+            Style styleRed_ = getStyleText(textPaneXORConstant, Retro.HOT);
             State current = stateList.get(id);
             prevRound.setEnabled(id != 1);
             System.out.println("subblock id: " + id);
@@ -600,8 +600,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                System.out.println("DEBUG for Round: " + id);
 //                System.out.println("DEBUG roundIDX: " + roundIdx);
 //                textPaneConstant.setText(null);
-//                Style styleBlue = getStyleText(textPaneConstant, Retro.NAVY);
-//                Style styleBlack = getStyleText(textPaneConstant, Color.BLACK);
+//                Style styleBlue = getStyleText(textPaneConstant, Retro.DATA);
+//                Style styleBlack = getStyleText(textPaneConstant, Retro.INK);
 //                insertColorText(textPaneConstant, styleBlue, "Round constant:\n\n");
 //                insertColorText(textPaneConstant, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
 //                textConstant = String.valueOf(Conversions.hex(current.getAfter()));
@@ -631,8 +631,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                textPaneBeforeR.setText(null);
 //                textPaneAfterL.setText(null);
 //                textPaneAfterR.setText(null);
-//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-//                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+//                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
 //                insertColorText(textPaneBeforeL, styleRed, "Round key "+String.valueOf(roundIdx)+"\n\n");
@@ -657,15 +657,15 @@ public class VisualizationExpandKey extends RetroWindow {
 
                 textPaneBeforeL.setText(null);
                 textPaneBeforeR.setText(null);
-                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
                 insertColorText(textPaneBeforeL, styleRed, "Round key " + keyIdx + "\n");
                 insertColorText(textPaneBeforeL, styleBlack, roundKey2);
                 insertColorText(textPaneBeforeR, styleRed, "Round key " + (keyIdx + 1) + "\n");
                 insertColorText(textPaneBeforeR, styleBlack, roundKey1);
 
-                Style styleBlue = getStyleText(textPaneXORConstant, Retro.NAVY);
-//                Style styleBlack = getStyleText(textPaneXORConstant, Color.BLACK);
+                Style styleBlue = getStyleText(textPaneXORConstant, Retro.DATA);
+//                Style styleBlack = getStyleText(textPaneXORConstant, Retro.INK);
 
                 insertColorText(textPaneXORConstant, styleBlue, "Transformation: 'XOR operation'\n");
                 insertColorText(textPaneXORConstant, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -693,8 +693,8 @@ public class VisualizationExpandKey extends RetroWindow {
             } else if (current.getName().equals("Substitute bytes " + sIdx)) {
 //                System.out.println("DEBUG id: " + id);
                 textPaneS.setText(null);
-                Style styleBlue = getStyleText(textPaneS, Retro.NAVY);
-                Style styleBlack = getStyleText(textPaneXORConstant, Color.BLACK);
+                Style styleBlue = getStyleText(textPaneS, Retro.DATA);
+                Style styleBlack = getStyleText(textPaneXORConstant, Retro.INK);
                 insertColorText(textPaneS, styleBlue, "Transformation: 'S-box substitution'\n");
                 insertColorText(textPaneS, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
                 textS = String.valueOf(Conversions.hex(current.getAfter()));
@@ -715,8 +715,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                System.out.println("DEBUG id: " + id);
                 textPaneL.setText(null);
 //                textPaneRotate.setText(null);
-                Style styleBlue = getStyleText(textPaneL, Retro.NAVY);
-                Style styleBlack = getStyleText(textPaneL, Color.BLACK);
+                Style styleBlue = getStyleText(textPaneL, Retro.DATA);
+                Style styleBlack = getStyleText(textPaneL, Retro.INK);
                 insertColorText(textPaneL, styleBlue, "Transformation: 'Shift register L'\n");
                 insertColorText(textPaneL, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
                 textL = String.valueOf(Conversions.hex(current.getAfter()));
@@ -738,8 +738,8 @@ public class VisualizationExpandKey extends RetroWindow {
             } else if (current.getName().equals("XOR key 1 with result " + xorResultIdx)) {
 //                System.out.println("DEBUG id: " + id);
                 textPaneXORResult.setText(null);
-                Style styleBlue = getStyleText(textPaneXORResult, Retro.NAVY);
-                Style styleBlack = getStyleText(textPaneXORResult, Color.BLACK);
+                Style styleBlue = getStyleText(textPaneXORResult, Retro.DATA);
+                Style styleBlack = getStyleText(textPaneXORResult, Retro.INK);
 //                insertColorText(textPaneXORResult, styleBlue, "Transformation: XOR operation\n\n");
 //                insertColorText(textPaneXORResult, styleBlack, String.valueOf(Conversions.hex(current.getAfter())).substring(48, 95));
 //                textXORResult = String.valueOf(Conversions.hex(current.getAfter())).substring(48, 95);
@@ -801,8 +801,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                prevStep.setEnabled(true);
 //                textPaneSwap.setText(null);
 //
-//                Style styleBlue = getStyleText(textPaneSwap, Retro.NAVY);
-//                Style styleBlack = getStyleText(textPaneSwap, Color.BLACK);
+//                Style styleBlue = getStyleText(textPaneSwap, Retro.DATA);
+//                Style styleBlack = getStyleText(textPaneSwap, Retro.INK);
 //                insertColorText(textPaneSwap, styleBlue, "Transformation Swap:\n\n");
 //                insertColorText(textPaneSwap, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
 //                swapIdx++;
@@ -822,8 +822,8 @@ public class VisualizationExpandKey extends RetroWindow {
                 textPaneBeforeR.setText(null);
                 textPaneAfterL.setText(null);
                 textPaneAfterR.setText(null);
-                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
                 insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
                 insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
                 insertColorText(textPaneBeforeL, styleRed, "Round key 1\n");
@@ -851,8 +851,8 @@ public class VisualizationExpandKey extends RetroWindow {
                 textPaneBeforeR.setText(null);
                 textPaneAfterL.setText(null);
                 textPaneAfterR.setText(null);
-                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
                 insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
                 insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
                 insertColorText(textPaneBeforeL, styleRed, "Round key " + roundIdx + "\n");
@@ -872,9 +872,9 @@ public class VisualizationExpandKey extends RetroWindow {
                 nextStep.setEnabled(false);
                 textPaneAfterL.setText(null);
                 textPaneAfterR.setText(null);
-                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-                Style styleBlue = getStyleText(textPaneRoundKey, Retro.NAVY);
-                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+                Style styleBlue = getStyleText(textPaneRoundKey, Retro.DATA);
+                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
 //                insertColorText(textPaneAfterR, styleBlack, String.valueOf(Conversions.hex(current.getAfter())).substring(0, 47));
                 if (id == 196) {
                     insertColorText(textPaneAfterL, styleRed, "Round key 10\n");
@@ -913,8 +913,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneConstant.setText(null);
 //
-//                Style styleBlue = getStyleText(textPaneConstant, Retro.NAVY);
-//                Style styleBlack = getStyleText(textPaneConstant, Color.BLACK);
+//                Style styleBlue = getStyleText(textPaneConstant, Retro.DATA);
+//                Style styleBlack = getStyleText(textPaneConstant, Retro.INK);
 //                insertColorText(textPaneConstant, styleBlue, "Result of the constant computation\n\n");
 //                insertColorText(textPaneConstant, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
 //
@@ -928,8 +928,8 @@ public class VisualizationExpandKey extends RetroWindow {
 ////                textPaneBeforeR.setText(null);
 ////                textPaneAfterL.setText(null);
 ////                textPaneAfterR.setText(null);
-////                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-////                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+////                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+////                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
 ////                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 ////                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
 ////                insertColorText(textPaneBeforeL, styleRed, "Round key "+String.valueOf(roundIdx)+"\n\n");
@@ -945,8 +945,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //            else if (current.getName().equals("XOR key 1 with constant "+(xorConstantIdx-2))) {
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneXORConstant.setText(null);
-//                Style styleBlue = getStyleText(textPaneXORConstant, Retro.NAVY);
-//                Style styleBlack = getStyleText(textPaneXORConstant, Color.BLACK);
+//                Style styleBlue = getStyleText(textPaneXORConstant, Retro.DATA);
+//                Style styleBlack = getStyleText(textPaneXORConstant, Retro.INK);
 //                insertColorText(textPaneXORConstant, styleBlue, "Result of X:\n\n");
 //                insertColorText(textPaneXORConstant, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
 ////                insertColorText(textPaneXORConstant, styleBlue, "\n\nXORed with:\n\n");
@@ -956,8 +956,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //            else if (current.getName().equals("Substitute bytes "+ (sIdx-2))){
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneS.setText(null);
-//                Style styleBlue = getStyleText(textPaneS, Retro.NAVY);
-//                Style styleBlack = getStyleText(textPaneS, Color.BLACK);
+//                Style styleBlue = getStyleText(textPaneS, Retro.DATA);
+//                Style styleBlack = getStyleText(textPaneS, Retro.INK);
 //                insertColorText(textPaneS, styleBlue, "Result of S:\n\n");
 //                insertColorText(textPaneS, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
 //                sIdx--;
@@ -967,8 +967,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneL.setText(null);
 ////                textPaneRotate.setText(null);
-//                Style styleBlue = getStyleText(textPaneL, Retro.NAVY);
-//                Style styleBlack = getStyleText(textPaneL, Color.BLACK);
+//                Style styleBlue = getStyleText(textPaneL, Retro.DATA);
+//                Style styleBlack = getStyleText(textPaneL, Retro.INK);
 //                insertColorText(textPaneL, styleBlue, "Result of L:\n\n");
 //                insertColorText(textPaneL, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
 //
@@ -979,8 +979,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //            else if (current.getName().equals("XOR key 1 with result "+(xorResultIdx-2))){
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneXORResult.setText(null);
-//                Style styleBlue = getStyleText(textPaneXORResult, Retro.NAVY);
-//                Style styleBlack = getStyleText(textPaneXORResult, Color.BLACK);
+//                Style styleBlue = getStyleText(textPaneXORResult, Retro.DATA);
+//                Style styleBlack = getStyleText(textPaneXORResult, Retro.INK);
 //                insertColorText(textPaneXORResult, styleBlue, "Result of X:\n\n");
 //                insertColorText(textPaneXORResult, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
 ////                insertColorText(textPaneXORResult, styleBlue, "\n\nXORed with:\n\n");
@@ -991,8 +991,8 @@ public class VisualizationExpandKey extends RetroWindow {
 ////                System.out.println("DEBUG id: "+ id);
 ////                textPaneSwap.setText(null);
 ////
-////                Style styleBlue = getStyleText(textPaneSwap, Retro.NAVY);
-////                Style styleBlack = getStyleText(textPaneSwap, Color.BLACK);
+////                Style styleBlue = getStyleText(textPaneSwap, Retro.DATA);
+////                Style styleBlack = getStyleText(textPaneSwap, Retro.INK);
 ////                insertColorText(textPaneSwap, styleBlue, "Result of Swap:\n\n");
 ////                insertColorText(textPaneSwap, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
 ////                swapIdx--;
@@ -1015,8 +1015,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                textPaneBeforeR.setText(null);
 //                textPaneAfterL.setText(null);
 //                textPaneAfterR.setText(null);
-//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-//                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+//                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
 //                insertColorText(textPaneBeforeL, styleRed, "Round key 1\n\n");
@@ -1042,8 +1042,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                textPaneBeforeR.setText(null);
 //                textPaneAfterL.setText(null);
 //                textPaneAfterR.setText(null);
-//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-//                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+//                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
 //                insertColorText(textPaneBeforeL, styleRed, "Round key "+String.valueOf(roundIdx)+"\n\n");
@@ -1141,8 +1141,8 @@ public class VisualizationExpandKey extends RetroWindow {
                 roundKey1 = String.valueOf(Conversions.hex(current.getBefore())).substring(0, 47);
                 roundKey2 = String.valueOf(Conversions.hex(current.getBefore())).substring(48, 95);
 
-//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-//                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+//                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
 //                insertColorText(textPaneAfterL, styleRed, "Round key 1\n\n");
@@ -1206,9 +1206,9 @@ public class VisualizationExpandKey extends RetroWindow {
 //                stage.setText("Round #"+(roundIdx+1));
                 stageFeistel.setText("Key expansion round " + (roundFeistelCounter));
                 nextRound.setEnabled(id < 148);
-                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
-                Style styleBlue = getStyleText(textPaneRoundKey, Retro.NAVY);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
+                Style styleBlue = getStyleText(textPaneRoundKey, Retro.DATA);
                 insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
                 insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
 //                insertColorText(textPaneBeforeL, styleRed, "Round key "+String.valueOf(keyIdx)+"\n\n");
@@ -1327,8 +1327,8 @@ public class VisualizationExpandKey extends RetroWindow {
 
             System.out.println("keyIdx: "+keyIdx);
 
-            Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-            Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+            Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+            Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
             insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
             insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
             insertColorText(textPaneBeforeL, styleRed, "Round key " + (keyIdx) + "\n");
@@ -1393,8 +1393,8 @@ public class VisualizationExpandKey extends RetroWindow {
 //                textPaneBeforeR.setText(null);
 //                textPaneAfterL.setText(null);
 //                textPaneAfterR.setText(null);
-//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
-//                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.HOT);
+//                Style styleBlack = getStyleText(textPaneRoundKey, Retro.INK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
 //                insertColorText(textPaneBeforeL, styleRed, "Round key "+String.valueOf(keyIdx)+"\n\n");

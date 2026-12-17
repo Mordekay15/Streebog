@@ -46,13 +46,13 @@ public class VisualizationKuznyechikRegister extends RetroWindow {
         Font font = Retro.font(Font.BOLD, fontSize);
         stateList = createStateList(state);
 
-        nextRound.setForeground(Retro.NAVY);
-        prevRound.setForeground(Retro.NAVY);
+        nextRound.setForeground(Retro.DATA);
+        prevRound.setForeground(Retro.DATA);
 
-        nextStep.setForeground(Retro.MAROON);
-        prevStep.setForeground(Retro.MAROON);
+        nextStep.setForeground(Retro.HOT);
+        prevStep.setForeground(Retro.HOT);
 
-        step.setForeground(Retro.MAROON);
+        step.setForeground(Retro.HOT);
 
         textPaneLinearConvert.setBackground(Retro.WORK);
 
@@ -132,8 +132,8 @@ public class VisualizationKuznyechikRegister extends RetroWindow {
         State curTemp = stateList.get(3);
 
         textPaneLinearConvert.setText(null);
-        Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
-        Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
+        Style styleRed = getStyleText(textPaneLinearConvert, Retro.HOT);
+        Style styleBlue = getStyleText(textPaneLinearConvert, Retro.DATA);
 
         insertColorText(textPaneLinearConvert, styleRed, "Register:");
         insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(curTemp.getBefore()));
@@ -162,8 +162,8 @@ public class VisualizationKuznyechikRegister extends RetroWindow {
                     .equals("Linear convert " + (lcIdx - 1))) {
 
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.HOT);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.DATA);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current_prev.getBefore()));
@@ -178,8 +178,8 @@ public class VisualizationKuznyechikRegister extends RetroWindow {
                     .equals("Round " + (roundIdx - 1))) {
 
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.HOT);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.DATA);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current_prev.getBefore()));
@@ -227,8 +227,8 @@ public class VisualizationKuznyechikRegister extends RetroWindow {
                 prevRound.setEnabled(true);
 
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.HOT);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.DATA);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current.getBefore()));
@@ -254,7 +254,7 @@ public class VisualizationKuznyechikRegister extends RetroWindow {
             }
             if (current.getName().equals("Round 9")) {
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.HOT);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current.getBefore()));
@@ -289,8 +289,8 @@ public class VisualizationKuznyechikRegister extends RetroWindow {
                 nextRound.setEnabled(true);
 
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.HOT);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.DATA);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current.getBefore()));
@@ -330,8 +330,8 @@ public class VisualizationKuznyechikRegister extends RetroWindow {
             if (current.getName()
                     .equals("Linear convert " + (lcIdx + 1))) {
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.HOT);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.DATA);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current.getBefore()));

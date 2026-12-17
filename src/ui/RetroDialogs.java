@@ -6,6 +6,7 @@ import utils.Generation;
 import widgets.HexTextField;
 
 import javax.swing.*;
+import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.util.List;
@@ -69,7 +70,7 @@ public final class RetroDialogs {
                     extra.add(random);
                 }
                 JLabel size = new JLabel(hex.getBytesLength() + " bytes" + (hex.supportsStars() ? ", * = unknown" : ""));
-                size.setForeground(Retro.SHADOW);
+                size.setForeground(Retro.DIM);
                 extra.add(size);
                 form.add(extra, c);
             }
@@ -83,22 +84,22 @@ public final class RetroDialogs {
                 });
             }
         }
-        form.setBorder(new EmptyBorder(4, 4, 8, 4));
+        form.setBorder(new CompoundBorder(new Hud.Panel("Parameters"), new EmptyBorder(4, 2, 6, 2)));
         return JOptionPane.showConfirmDialog(parent, form, title, JOptionPane.OK_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE, PixelIcons.get(PixelIcons.KEY, 2));
+                JOptionPane.PLAIN_MESSAGE, HudIcons.get(HudIcons.KEY, 2));
     }
 
-    /** A small "please wait" window with an hourglass and a block progress bar. */
+    /** A small "please wait" window with an hourglass and a segmented gauge. */
     public static JDialog progress(Component parent, String message) {
         Window owner = parent == null ? null : SwingUtilities.getWindowAncestor(parent);
         JDialog dialog = new JDialog(owner, message.replace("...", ""));
-        JPanel content = new JPanel(new BorderLayout(10, 8));
-        content.setBorder(new EmptyBorder(12, 12, 12, 12));
-        JLabel text = new JLabel(message, PixelIcons.get(PixelIcons.HOURGLASS, 2), SwingConstants.LEFT);
-        text.setIconTextGap(10);
+        JPanel content = new JPanel(new BorderLayout(12, 10));
+        content.setBorder(new EmptyBorder(16, 16, 16, 16));
+        JLabel text = new JLabel(Hud.caps(message), HudIcons.get(HudIcons.HOURGLASS, 2), SwingConstants.LEFT);
+        text.setIconTextGap(12);
         JProgressBar bar = new JProgressBar();
         bar.setIndeterminate(true);
-        bar.setPreferredSize(new Dimension(240, 18));
+        bar.setPreferredSize(new Dimension(280, 16));
         content.add(text, BorderLayout.CENTER);
         content.add(bar, BorderLayout.SOUTH);
         dialog.setContentPane(content);
@@ -108,28 +109,29 @@ public final class RetroDialogs {
         return dialog;
     }
 
-    /** The About box, with a nod to the "memory available" line of the 90s. */
+    /** The About box, laid out as a ship's "system information" readout. */
     public static void about(Component parent) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        JLabel name = new JLabel("LitoreR");
-        name.setFont(Retro.font(Font.BOLD, 20));
-        name.setForeground(Retro.NAVY);
+        Hud.Heading name = new Hud.Heading("LITORER", 34, Retro.AMBER);
+        name.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(name);
-        panel.add(new JLabel("Version 0.2 (preview)"));
-        panel.add(Box.createVerticalStrut(8));
-        panel.add(new JLabel("An educational toolkit for the GOST ciphers"));
-        panel.add(new JLabel("Kuznyechik and Magma (GOST R 34.12-2015)"));
-        panel.add(new JLabel("and the Streebog hash (GOST R 34.11-2012)."));
-        panel.add(Box.createVerticalStrut(8));
-        JSeparator line = new JSeparator();
-        line.setAlignmentX(Component.LEFT_ALIGNMENT);
-        panel.add(line);
-        panel.add(Box.createVerticalStrut(8));
-        panel.add(new JLabel("Running on Java " + System.getProperty("java.version")));
-        panel.add(new JLabel(String.format("Memory available to LitoreR: %,d KB", Runtime.getRuntime().maxMemory() / 1024)));
-        panel.add(Box.createVerticalStrut(4));
-        panel.add(new JLabel("For study only. Do not use it to protect real data."));
-        JOptionPane.showMessageDialog(parent, panel, "About LitoreR", JOptionPane.PLAIN_MESSAGE, PixelIcons.get(PixelIcons.KEY, 3));
+        JLabel tagline = new JLabel("System information.");
+        tagline.setFont(Retro.display(15));
+        tagline.setForeground(Retro.AMBER_BRIGHT);
+        tagline.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.add(tagline);
+        panel.add(Box.createVerticalStrut(12));
+        panel.add(Hud.readout("Version", "0.2 preview"));
+        panel.add(Hud.readout("Ciphers", "Kuznyechik, Magma (GOST R 34.12-2015)"));
+        panel.add(Hud.readout("Hash", "Streebog (GOST R 34.11-2012)"));
+        panel.add(Hud.readout("Runtime", "Java " + System.getProperty("java.version")));
+        panel.add(Hud.readout("Memory", String.format("%,d KB available", Runtime.getRuntime().maxMemory() / 1024)));
+        panel.add(Box.createVerticalStrut(12));
+        JLabel note = new JLabel("For study only. Do not use it to protect real data.");
+        note.setForeground(Retro.HOT);
+        note.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.add(note);
+        JOptionPane.showMessageDialog(parent, panel, "About LitoreR", JOptionPane.PLAIN_MESSAGE, HudIcons.get(HudIcons.KEY, 3));
     }
 }

@@ -37,8 +37,11 @@ through all three stages of a hash computation.
 
 The application ships as an MDI workspace — files and visualization windows all
 open as internal frames inside a single desktop pane, dressed in a classic
-Windows 95/98-style theme of its own (bevelled grey chrome, navy gradient title
-bars, a teal desktop and pixel-art icons) that looks the same on every platform.
+retro-futuristic theme of its own, styled after the consoles of 80s science
+fiction: amber line work and phosphor-green data on near-black screens, HUD
+frames with corner brackets, wireframe icons, a horizon grid on the desktop and
+optional CRT scanlines. It uses bundled fonts, so it looks the same on every
+platform.
 
 > **Note**
 > This is an educational project. The implementations are written for clarity
@@ -78,23 +81,24 @@ Three padding procedures are available (`algorithms/Padding.java`):
 
 ## Using LitoreR
 
-- **Welcome screen** — on start-up a welcome window offers the most common
-  first steps and describes each one as you point at it. Untick *Show this
-  screen each time LitoreR starts* to skip it; reopen it from
-  `Help → Welcome Screen`.
+- **Welcome screen** — on start-up a boot screen offers the most common first
+  steps, lettered A–F: click one or press its letter. Pointing at an option
+  types out what it does. Untick *Show this screen each time LitoreR starts* to
+  skip it; reopen it from `Help → Welcome Screen`.
 - **Toolbar** — New, Open and Save, plus drop-down buttons for Encrypt,
   Decrypt, Sign and Visualize and a one-click Streebog hash. Commands that need
   a file are greyed out until one is open.
 - **Status bar** — explains the menu item or button under the pointer, shows
-  the active window and its size in bytes, and a clock.
+  the active window and its size in bytes, a memory gauge and a clock.
 - **File windows** — each has its own Save button, a *Hex* toggle for text
   files and a live byte count. Results of encryption, hashing and so on open in
   new windows marked as unsaved, and closing an unsaved window asks whether to
   save it first.
 - **Key forms** — show the expected length of every key, IV and data field,
   offer a *Random* button, and name the padding procedures in plain words.
-- **Window menu** — Cascade, Tile, Minimize All, Close All and a numbered list
-  of open windows.
+- **Window menu** — Cascade, Tile, Minimize All, Close All, a switch for the
+  CRT scanlines (remembered between sessions) and a numbered list of open
+  windows.
 
 | Shortcut | Action |
 |---|---|
@@ -187,14 +191,16 @@ src/
 ├── analysis/                # Key-space search, language detection, statistics
 ├── ciphers/                 # Cipher base class, Kuznyechik, Magma
 ├── hashfunctions/           # HashFunction base class, Streebog
+├── fonts/                   # JetBrains Mono and Tektur, with their licences
 ├── languages/               # English letter-frequency table (english.json)
 │                            # used by the analysis to recognise plaintext
 ├── mac/                     # HMAC over Streebog
 ├── statement/               # State / StateManager — records intermediate
 │                            # values so visualizations can replay them
-├── ui/                      # The retro look and feel (RetroLookAndFeel, Bevel,
-│                            # pixel icons), toolbar buttons, status bar,
-│                            # welcome screen, dialogs and RetroWindow
+├── ui/                      # The HUD look and feel (RetroLookAndFeel, Hud
+│                            # borders, wireframe HudIcons, desktop, scanlines),
+│                            # toolbar buttons, status bar, welcome screen,
+│                            # dialogs and RetroWindow
 ├── utils/                   # Conversions, Computing, Generation, OSInfo,
 │                            # StreebogConstants, RoundedBorder
 ├── visuals/                 # Input dialog and menu item constructors
@@ -237,14 +243,14 @@ vendored in this repository**. You will need them on the classpath:
 ### Build & Run
 
 Place the dependency JARs in a `lib/` directory, then compile, copy the
-`languages/` resources next to the classes (the analysis loads them from the
-classpath), and run:
+`languages/` and `fonts/` resources next to the classes (they are loaded from
+the classpath), and run:
 
 **Linux / macOS**
 
 ```bash
 javac -encoding UTF-8 -cp "lib/*" -d out $(find src -name '*.java')
-cp -r src/languages out/
+cp -r src/languages src/fonts out/
 java -cp "out:lib/*" App
 ```
 
@@ -252,12 +258,13 @@ java -cp "out:lib/*" App
 
 ```powershell
 javac -encoding UTF-8 -cp "lib/*" -d out (Get-ChildItem -Recurse -Filter *.java src | % FullName)
-Copy-Item -Recurse src/languages out/
+Copy-Item -Recurse src/languages, src/fonts out/
 java -cp "out;lib/*" App
 ```
 
-IntelliJ IDEA copies `src/languages/` to the output automatically when `src` is
-a source root.
+IntelliJ IDEA copies `src/languages/` and `src/fonts/` to the output
+automatically when `src` is a source root. Without the fonts the app still
+runs, with your system's monospace font instead.
 
 The main window opens at a minimum size of 800×600.
 
@@ -267,6 +274,10 @@ The main window opens at a minimum size of 800×600.
 
 No license is currently specified for this repository. Until one is added, all
 rights are reserved by the author.
+
+The bundled fonts are free software under the SIL Open Font License 1.1:
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and
+[Tektur](https://github.com/hyvyys/Tektur). Their licences are in `src/fonts/`.
 
 ---
 

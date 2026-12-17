@@ -47,12 +47,12 @@ public class VisualizationMagmaKey extends RetroWindow {
         previous.addActionListener(e -> setCurrentIdPrev(currentId - 1));
 
         stage.setFont(font);
-        stage.setForeground(Retro.NAVY);
+        stage.setForeground(Retro.DATA);
         genKeyHint.setFont(font);
         next.setFont(font);
         previous.setFont(font);
-        next.setForeground(Retro.NAVY);
-        previous.setForeground(Retro.NAVY);
+        next.setForeground(Retro.DATA);
+        previous.setForeground(Retro.DATA);
         previous.setEnabled(false);
 
         fieldRoundKey.setBackground(Retro.PAPER);
@@ -161,9 +161,9 @@ public class VisualizationMagmaKey extends RetroWindow {
             if (current.getName().equals("Round key part " + (keyCounter - 2))) {
                 fieldRoundKey.setText(null);
                 fieldRoundKey.setFont(font);
-                Style styleRed = getStyleText(fieldRoundKey, Retro.MAROON);
-                Style styleBlack = getStyleText(fieldRoundKey, Color.BLACK);
-                Style styleBlue = getStyleText(fieldRoundKey, Retro.NAVY);
+                Style styleRed = getStyleText(fieldRoundKey, Retro.HOT);
+                Style styleBlack = getStyleText(fieldRoundKey, Retro.INK);
+                Style styleBlue = getStyleText(fieldRoundKey, Retro.DATA);
                 insertColorText(fieldRoundKey, styleRed, "Secret key:");
                 insertColorText(fieldRoundKey, styleBlack, " " + String.valueOf(Conversions.hex(current.getBefore())));
                 insertColorText(fieldRoundKey, styleBlue, "\n\nRound key:");
@@ -183,9 +183,9 @@ public class VisualizationMagmaKey extends RetroWindow {
             previous.setEnabled(id != 1);
             if (current.getName().equals("Round key part " + keyCounter)) {
                 fieldRoundKey.setText(null);
-                Style styleRed = getStyleText(fieldRoundKey, Retro.MAROON);
-                Style styleBlack = getStyleText(fieldRoundKey, Color.BLACK);
-                Style styleBlue = getStyleText(fieldRoundKey, Retro.NAVY);
+                Style styleRed = getStyleText(fieldRoundKey, Retro.HOT);
+                Style styleBlack = getStyleText(fieldRoundKey, Retro.INK);
+                Style styleBlue = getStyleText(fieldRoundKey, Retro.DATA);
                 insertColorText(fieldRoundKey, styleRed, "Secret key:");
                 insertColorText(fieldRoundKey, styleBlack, " " + String.valueOf(Conversions.hex(current.getBefore())));
                 insertColorText(fieldRoundKey, styleBlue, "\n\nRound key:");

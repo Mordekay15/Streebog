@@ -1,7 +1,7 @@
 package workers;
 
 import analysis.Analysis;
-import ui.PixelIcons;
+import ui.HudIcons;
 import ui.StatusBar;
 import widgets.FileFrame;
 
@@ -43,7 +43,7 @@ public class AnalysisExecutor extends SwingWorker<byte[], Object> {
         JPanel content = new JPanel(new BorderLayout(10, 8));
         content.setBorder(new EmptyBorder(12, 12, 12, 12));
         JLabel text = new JLabel("Trying every value of the unknown key bytes...",
-                PixelIcons.get(PixelIcons.KEY, 2), SwingConstants.LEFT);
+                HudIcons.get(HudIcons.KEY, 2), SwingConstants.LEFT);
         text.setIconTextGap(10);
         bar.setPreferredSize(new Dimension(320, 18));
         JPanel middle = new JPanel(new BorderLayout(0, 6));
@@ -142,6 +142,6 @@ public class AnalysisExecutor extends SwingWorker<byte[], Object> {
         JOptionPane.showMessageDialog(parent,
                 "<html>Key found in " + duration(System.currentTimeMillis() - started) + ":<br><br><tt>"
                         + hex + "</tt><br><br>The decrypted text is open in a new window.</html>",
-                "Brute-Force Key Search", JOptionPane.INFORMATION_MESSAGE, PixelIcons.get(PixelIcons.UNLOCK, 2));
+                "Brute-Force Key Search", JOptionPane.INFORMATION_MESSAGE, HudIcons.get(HudIcons.UNLOCK, 2));
     }
 }

@@ -6,89 +6,127 @@ import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.text.JTextComponent;
 import java.awt.*;
-import java.util.Arrays;
-import java.util.List;
+import java.io.InputStream;
+import java.util.Locale;
+import java.util.prefs.Preferences;
 
 
 /**
- * The "classic" 90s look of LitoreR: the Windows 95/98 grey palette, the 16-colour VGA
- * accents and the fonts used everywhere. Call {@link #install()} once, before any window
- * is created.
+ * The retro-futuristic look of LitoreR: an 80s sci-fi terminal with amber line work and
+ * phosphor-green data on near-black screens. Holds the palette and the fonts; call
+ * {@link #install()} once, before any window is created.
  */
 public final class Retro {
-    // Windows 98 "Windows Standard" scheme
-    public static final Color FACE = new Color(0xC0C0C0);
-    public static final Color LIGHT = new Color(0xDFDFDF);
-    public static final Color HIGHLIGHT = Color.WHITE;
-    public static final Color SHADOW = new Color(0x808080);
-    public static final Color DARK = new Color(0x0A0A0A);
-    public static final Color DESKTOP = new Color(0x008080);
-    public static final Color TITLE_ACTIVE = new Color(0x000080);
-    public static final Color TITLE_ACTIVE_END = new Color(0x1084D0);
-    public static final Color TITLE_INACTIVE = new Color(0x808080);
-    public static final Color TITLE_INACTIVE_END = new Color(0xB5B5B5);
-    public static final Color INFO = new Color(0xFFFFE1);
+    // Screens, from the desktop up to raised panels
+    public static final Color BG = new Color(0x090A09);
+    public static final Color SCREEN = new Color(0x0F110F);
+    public static final Color PANEL = new Color(0x151714);
+    public static final Color FIELD = new Color(0x0B0D0B);
 
-    // VGA accents
-    public static final Color NAVY = new Color(0x000080);
-    public static final Color MAROON = new Color(0x800000);
-    public static final Color GREEN = new Color(0x008000);
-    public static final Color TEAL = new Color(0x008080);
-    public static final Color PURPLE = new Color(0x800080);
-    public static final Color OLIVE = new Color(0x808000);
+    // Amber line work
+    public static final Color AMBER = new Color(0xFF8C2A);
+    public static final Color AMBER_BRIGHT = new Color(0xFFB466);
+    public static final Color LINE = new Color(0x6B3C16);
+    public static final Color LINE_FAINT = new Color(0x2A190B);
+    public static final Color GLOW = new Color(0x3A2210);     // amber-tinted fills: hover, highlights
+    public static final Color DIM = new Color(0x8C6A4A);      // secondary text, hints
+    public static final Color DISABLED = new Color(0x5A4430);
+
+    // Data
+    public static final Color GREEN = new Color(0x7CF29C);    // phosphor: ordinary values and text
+    public static final Color GREEN_DIM = new Color(0x2F6B45);
+    public static final Color DATA = AMBER_BRIGHT;            // values being worked on
+    public static final Color HOT = new Color(0xFF5440);      // keys, rounds, alerts
+    public static final Color CYAN = new Color(0x5FE3D3);
+    public static final Color INK = GREEN;                    // default text in value boxes
 
     // Backgrounds of the value boxes in the visualizations
-    public static final Color PAPER = Color.WHITE;          // inputs: data block, keys
-    public static final Color RESULT = INFO;                // results of a transformation
-    public static final Color WORK = new Color(0xECECEC);   // intermediate cells
+    public static final Color PAPER = new Color(0x120E0B);    // inputs: data block, keys
+    public static final Color RESULT = new Color(0x0C130E);   // results of a transformation
+    public static final Color WORK = new Color(0x141410);     // intermediate cells
 
-    private static String uiFontName = Font.DIALOG;
-    private static String monoFontName = Font.MONOSPACED;
+    private static final Preferences PREFS = Preferences.userNodeForPackage(Retro.class);
+    private static final String SCANLINES = "scanlines";
+
+    private static String monoFamily = Font.MONOSPACED;
+    private static String displayFamily = Font.MONOSPACED;
 
     private Retro() {
     }
 
     public static void install() {
-        // Crisp, un-smoothed text, like the 90s. Must be set before the toolkit starts.
-        System.setProperty("awt.useSystemAAFontSettings", "off");
-        System.setProperty("swing.aatext", "false");
+        // Smooth vector lines and text, like a vector display. Must be set before the toolkit starts.
+        System.setProperty("awt.useSystemAAFontSettings", "on");
+        System.setProperty("swing.aatext", "true");
 
-        List<String> available = Arrays.asList(GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames());
-        uiFontName = firstAvailable(available, Font.DIALOG, "Microsoft Sans Serif", "MS Sans Serif", "Tahoma", "Verdana");
-        monoFontName = firstAvailable(available, Font.MONOSPACED, "Lucida Console", "Courier New", "DejaVu Sans Mono");
+        monoFamily = load("/fonts/JetBrainsMono.ttf", Font.MONOSPACED);
+        displayFamily = load("/fonts/Tektur.ttf", monoFamily);
 
         try {
             UIManager.setLookAndFeel(new RetroLookAndFeel());
         } catch (UnsupportedLookAndFeelException e) {
             e.printStackTrace();
         }
+        // Dialogs get our own title bars, so they match the windows on the desktop.
+        JDialog.setDefaultLookAndFeelDecorated(true);
     }
 
-    private static String firstAvailable(List<String> available, String fallback, String... names) {
-        for (String name : names) {
-            if (available.contains(name)) return name;
+    /** Registers a bundled font and returns its family name, or the fallback if it is missing. */
+    private static String load(String resource, String fallback) {
+        try (InputStream in = Retro.class.getResourceAsStream(resource)) {
+            if (in == null) return fallback;
+            Font font = Font.createFont(Font.TRUETYPE_FONT, in);
+            GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(font);
+            return font.getFamily(Locale.ROOT);
+        } catch (Exception e) {
+            return fallback;
         }
-        return fallback;
     }
 
+    /** The interface font: a technical monospace with Cyrillic. */
     public static Font font(int style, int size) {
-        return new Font(uiFontName, style, size);
+        return new Font(monoFamily, style, size);
     }
 
     public static Font font() {
         return font(Font.PLAIN, 12);
     }
 
+    /** Values, hex dumps and file contents. */
     public static Font mono(int size) {
-        return new Font(monoFontName, Font.PLAIN, size);
+        return new Font(monoFamily, Font.PLAIN, size);
     }
 
-    /** A sunken white "field" frame with a little inner padding, for value boxes. */
+    /** Headings: a squared-off sci-fi display face. */
+    public static Font display(int size) {
+        return new Font(displayFamily, Font.PLAIN, size);
+    }
+
+    public static Color alpha(Color c, int alpha) {
+        return new Color(c.getRed(), c.getGreen(), c.getBlue(), alpha);
+    }
+
+    public static Graphics2D smooth(Graphics g) {
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+        return g2;
+    }
+
+    public static boolean scanlines() {
+        return PREFS.getBoolean(SCANLINES, true);
+    }
+
+    public static void setScanlines(boolean on) {
+        PREFS.putBoolean(SCANLINES, on);
+    }
+
+    /** A thin amber frame with a little inner padding, for value boxes. */
     public static Border fieldBorder() {
-        return new CompoundBorder(Bevel.FIELD, new EmptyBorder(3, 4, 3, 4));
+        return new CompoundBorder(Hud.FIELD, new EmptyBorder(4, 6, 4, 6));
     }
 
-    /** Gives every bare text box in a visualization the sunken 3D frame of a 90s field. */
+    /** Gives every bare text box in a visualization the thin frame of a HUD readout. */
     public static void decorate(Container root) {
         for (Component c : root.getComponents()) {
             if (c instanceof JTextComponent text) {

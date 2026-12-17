@@ -1,6 +1,6 @@
 package widgets;
 
-import ui.PixelIcons;
+import ui.HudIcons;
 import ui.Retro;
 import ui.RetroButtonUI;
 import ui.ToolButton;
@@ -65,15 +65,15 @@ public abstract class FileFrame extends JInternalFrame implements InternalFrameL
         this.iconable = true;
 
         this.container = new JPanel(new BorderLayout());
-        this.container.setBackground(Color.WHITE);
+        this.container.setBackground(Retro.FIELD);
         JScrollPane scroll = new JScrollPane(container);
         setLayout(new BorderLayout());
         add(createToolBar(), BorderLayout.NORTH);
         add(scroll, BorderLayout.CENTER);
-        setFrameIcon(PixelIcons.get(switch (type) {
-            case "binary" -> PixelIcons.BINARY;
-            case "image" -> PixelIcons.IMAGE;
-            default -> PixelIcons.TEXT;
+        setFrameIcon(HudIcons.get(switch (type) {
+            case "binary" -> HudIcons.BINARY;
+            case "image" -> HudIcons.IMAGE;
+            default -> HudIcons.TEXT;
         }));
 
         addInternalFrameListener(this);
@@ -83,7 +83,7 @@ public abstract class FileFrame extends JInternalFrame implements InternalFrameL
     private JToolBar createToolBar() {
         JToolBar bar = new JToolBar();
         bar.setFloatable(false);
-        ToolButton save = new ToolButton("Save", PixelIcons.SAVE, "Save this file to disk", false);
+        ToolButton save = new ToolButton("Save", HudIcons.SAVE, "Save this file to disk", false);
         save.addActionListener(e -> saveAs());
         bar.add(save);
         bar.addSeparator();
@@ -92,7 +92,7 @@ public abstract class FileFrame extends JInternalFrame implements InternalFrameL
         viewToggle.addActionListener(e -> toggleView());
         bar.add(viewToggle);
         bar.add(Box.createHorizontalGlue());
-        sizeLabel.setForeground(Retro.SHADOW);
+        sizeLabel.setForeground(Retro.DIM);
         bar.add(sizeLabel);
         bar.add(Box.createHorizontalStrut(4));
         return bar;

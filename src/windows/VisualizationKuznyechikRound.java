@@ -66,14 +66,14 @@ public class VisualizationKuznyechikRound extends RetroWindow {
 
         stateList = createStateList(state);
 
-        nextRound.setForeground(Retro.MAROON);
-        previousRound.setForeground(Retro.MAROON);
-        stage.setForeground(Retro.MAROON);
+        nextRound.setForeground(Retro.HOT);
+        previousRound.setForeground(Retro.HOT);
+        stage.setForeground(Retro.HOT);
 
-        nextStep.setForeground(Retro.NAVY);
-        xHint.setForeground(Retro.NAVY);
-        sHint.setForeground(Retro.NAVY);
-        lHint.setForeground(Retro.NAVY);
+        nextStep.setForeground(Retro.DATA);
+        xHint.setForeground(Retro.DATA);
+        sHint.setForeground(Retro.DATA);
+        lHint.setForeground(Retro.DATA);
         xHint.setFont(font);
         sHint.setFont(font);
         lHint.setFont(font);
@@ -99,7 +99,7 @@ public class VisualizationKuznyechikRound extends RetroWindow {
         stage.setFont(font);
 
         textPaneKeyBlock.setText(null);
-        Style styleRed = getStyleText(textPaneKeyBlock, Retro.MAROON);
+        Style styleRed = getStyleText(textPaneKeyBlock, Retro.HOT);
 
         insertColorText(textPaneKeyBlock, styleRed, "Data block:");
         insertColorText(textPaneKeyBlock, styleRed, " " + block);
@@ -311,7 +311,7 @@ public class VisualizationKuznyechikRound extends RetroWindow {
         roundKeyForHint = String.valueOf(Conversions.hex(curTemp.getAdditional()));
 
         textPaneKeyBlock.setText(null);
-        Style styleRed = getStyleText(textPaneKeyBlock, Retro.MAROON);
+        Style styleRed = getStyleText(textPaneKeyBlock, Retro.HOT);
 
         insertColorText(textPaneKeyBlock, styleRed, "Data block:");
         insertColorText(textPaneKeyBlock, styleRed, " " + block);
@@ -321,8 +321,8 @@ public class VisualizationKuznyechikRound extends RetroWindow {
         insertColorText(textPaneKeyBlock, styleRed, " " + roundKeyForHint);
 
         textPaneXOR.setText(null);
-        Style styleXOR = getStyleText(textPaneXOR, Retro.NAVY);
-        Style styleXorResult = getStyleText(textPaneXOR, Retro.NAVY);
+        Style styleXOR = getStyleText(textPaneXOR, Retro.DATA);
+        Style styleXorResult = getStyleText(textPaneXOR, Retro.DATA);
         insertColorText(textPaneXOR, styleXOR, "Result of X:");
         insertColorText(textPaneXOR, styleXorResult, " " + String.valueOf(Conversions.hex(curTemp.getAfter())));
 
@@ -334,8 +334,8 @@ public class VisualizationKuznyechikRound extends RetroWindow {
 ////                "\n\nApplying the S transformation\n\n" +
 //                "Result of S: " + String.valueOf(Conversions.hex(curTemp.getAfter()))));
         textPaneS.setText(null);
-        Style styleS = getStyleText(textPaneS, Retro.NAVY);
-        Style styleSResult = getStyleText(textPaneS, Retro.NAVY);
+        Style styleS = getStyleText(textPaneS, Retro.DATA);
+        Style styleSResult = getStyleText(textPaneS, Retro.DATA);
         insertColorText(textPaneS, styleS, "Result of S:");
         insertColorText(textPaneS, styleSResult, " " + String.valueOf(Conversions.hex(curTemp.getAfter())));
 
@@ -346,8 +346,8 @@ public class VisualizationKuznyechikRound extends RetroWindow {
 ////                "\n\nApplying the L transformation\n\n" +
 //                "Result of L: " + String.valueOf(Conversions.hex(curTemp.getAfter()))));
         textPaneL.setText(null);
-        Style styleL = getStyleText(textPaneL, Retro.MAROON);
-        Style styleLResult = getStyleText(textPaneL, Retro.MAROON);
+        Style styleL = getStyleText(textPaneL, Retro.HOT);
+        Style styleLResult = getStyleText(textPaneL, Retro.HOT);
         insertColorText(textPaneL, styleL, "Result of L:");
         insertColorText(textPaneL, styleLResult, " " + String.valueOf(Conversions.hex(curTemp.getAfter())));
 
@@ -389,7 +389,7 @@ public class VisualizationKuznyechikRound extends RetroWindow {
 //                );
 
                 textPaneKeyBlock.setText(null);
-                Style styleRed = getStyleText(textPaneKeyBlock, Retro.MAROON);
+                Style styleRed = getStyleText(textPaneKeyBlock, Retro.HOT);
 
                 insertColorText(textPaneKeyBlock, styleRed, "Data block:");
                 insertColorText(textPaneKeyBlock, styleRed, " " + String.valueOf(Conversions.hex(currentNextRound.getBefore())));
@@ -412,7 +412,7 @@ public class VisualizationKuznyechikRound extends RetroWindow {
 //                                "\n\nRound key: " + roundKeyForHint
 //                );
                 textPaneKeyBlock.setText(null);
-                Style styleRed = getStyleText(textPaneKeyBlock, Retro.MAROON);
+                Style styleRed = getStyleText(textPaneKeyBlock, Retro.HOT);
 
                 insertColorText(textPaneKeyBlock, styleRed, "Data block:");
                 insertColorText(textPaneKeyBlock, styleRed, " " + String.valueOf(Conversions.hex(currentNextRound.getBefore())));
@@ -421,8 +421,8 @@ public class VisualizationKuznyechikRound extends RetroWindow {
                 insertColorText(textPaneKeyBlock, styleRed, " " + roundKeyForHint);
 
                 textPaneXOR.setText(null);
-                Style styleXOR = getStyleText(textPaneXOR, Retro.NAVY);
-                Style styleXORResult = getStyleText(textPaneXOR, Retro.NAVY);
+                Style styleXOR = getStyleText(textPaneXOR, Retro.DATA);
+                Style styleXORResult = getStyleText(textPaneXOR, Retro.DATA);
                 insertColorText(textPaneXOR, styleXOR, "Result:");
                 insertColorText(textPaneXOR, styleXORResult, " " + String.valueOf(Conversions.hex(currentNextRound.getAfter())));
                 nextStep.setEnabled(false);
@@ -461,7 +461,7 @@ public class VisualizationKuznyechikRound extends RetroWindow {
 //                                "\n\nSecret key: " + key
 //                );
                 textPaneKeyBlock.setText(null);
-                Style styleRed = getStyleText(textPaneKeyBlock, Retro.MAROON);
+                Style styleRed = getStyleText(textPaneKeyBlock, Retro.HOT);
 
                 insertColorText(textPaneKeyBlock, styleRed, "Data block:");
                 insertColorText(textPaneKeyBlock, styleRed, " " + String.valueOf(Conversions.hex(currentPrevRound.getBefore())));
@@ -522,8 +522,8 @@ public class VisualizationKuznyechikRound extends RetroWindow {
 ////                                "\n\nThe XOR operation is applied between the data block and the round key\n\n" +
 //                                "Result of X: " + String.valueOf(Conversions.hex(current.getAfter())));
                 textPaneXOR.setText(null);
-                Style styleXOR = getStyleText(textPaneXOR, Retro.NAVY);
-                Style styleXorResult = getStyleText(textPaneXOR, Retro.NAVY);
+                Style styleXOR = getStyleText(textPaneXOR, Retro.DATA);
+                Style styleXorResult = getStyleText(textPaneXOR, Retro.DATA);
                 insertColorText(textPaneXOR, styleXOR, "Result of X:");
                 insertColorText(textPaneXOR, styleXorResult, " " + String.valueOf(Conversions.hex(current.getAfter())));
                 roundKeyForHint = String.valueOf(Conversions.hex(current.getAdditional()));
@@ -534,7 +534,7 @@ public class VisualizationKuznyechikRound extends RetroWindow {
 //                                "\n\nRound key: " + roundKeyForHint
 //                );
                 textPaneKeyBlock.setText(null);
-                Style styleRed = getStyleText(textPaneKeyBlock, Retro.MAROON);
+                Style styleRed = getStyleText(textPaneKeyBlock, Retro.HOT);
 
                 insertColorText(textPaneKeyBlock, styleRed, "Data block:");
                 insertColorText(textPaneKeyBlock, styleRed, " " + String.valueOf(Conversions.hex(current.getBefore())));
@@ -547,8 +547,8 @@ public class VisualizationKuznyechikRound extends RetroWindow {
             } else if (current.getName()
                     .equals("Substitute bytes " + sIdx)) {
                 textPaneS.setText(null);
-                Style styleS = getStyleText(textPaneS, Retro.NAVY);
-                Style styleSResult = getStyleText(textPaneS, Retro.NAVY);
+                Style styleS = getStyleText(textPaneS, Retro.DATA);
+                Style styleSResult = getStyleText(textPaneS, Retro.DATA);
                 insertColorText(textPaneS, styleS, "Result of S:");
                 insertColorText(textPaneS, styleSResult, " " + String.valueOf(Conversions.hex(current.getAfter())));
                 sIdx++;
@@ -557,8 +557,8 @@ public class VisualizationKuznyechikRound extends RetroWindow {
                     .equals("Rotate bytes " + lIdx)) {
                 textPaneL.setText(null);
                 System.out.println("DEBUG L: " + id);
-                Style styleL = getStyleText(textPaneS, Retro.MAROON);
-                Style styleLResult = getStyleText(textPaneS, Retro.MAROON);
+                Style styleL = getStyleText(textPaneS, Retro.HOT);
+                Style styleLResult = getStyleText(textPaneS, Retro.HOT);
                 insertColorText(textPaneL, styleL, "Result of L:");
                 insertColorText(textPaneL, styleLResult, " " + String.valueOf(Conversions.hex(current.getAfter())));
 
@@ -570,8 +570,8 @@ public class VisualizationKuznyechikRound extends RetroWindow {
             } else if (current.getName()
                     .equals("Round 9")) {
                 textPaneXOR.setText(null);
-                Style styleXOR = getStyleText(textPaneS, Retro.NAVY);
-                Style styleXORResult = getStyleText(textPaneS, Retro.NAVY);
+                Style styleXOR = getStyleText(textPaneS, Retro.DATA);
+                Style styleXORResult = getStyleText(textPaneS, Retro.DATA);
                 insertColorText(textPaneL, styleXOR, "Result of X:");
                 insertColorText(textPaneL, styleXORResult, " " + String.valueOf(Conversions.hex(current.getAfter())));
 

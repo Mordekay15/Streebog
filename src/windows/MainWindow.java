@@ -33,6 +33,8 @@ public class MainWindow extends JFrame {
 
     /** Commands that need an open file; greyed out when there is none. */
     private final List<Component> fileCommands = new ArrayList<>();
+    /** The CRT effect laid over the whole window. */
+    private final Scanlines scanlines = new Scanlines(Retro.scanlines());
     private String lastInfo;
 
     // Items the toolbar and the Welcome screen trigger.
@@ -42,16 +44,13 @@ public class MainWindow extends JFrame {
         super(name);
         ciphers = Arrays.asList(holders);
         try {
-            setIconImage(PixelIcons.image(PixelIcons.KEY, 2));
+            setIconImage(HudIcons.image(HudIcons.KEY, 2));
             setJMenuBar(createMenuBar());
             JPanel content = new JPanel(new BorderLayout());
             content.add(createToolBar(), BorderLayout.NORTH);
-            JPanel desktopFrame = new JPanel(new BorderLayout());
-            desktopFrame.setBorder(Bevel.FIELD);
-            desktopFrame.add(desktop);
-            content.add(desktopFrame, BorderLayout.CENTER);
+            content.add(desktop, BorderLayout.CENTER);
             content.add(statusBar, BorderLayout.SOUTH);
-            setContentPane(content);
+            setContentPane(scanlines.wrap(content));
             setDefaultCloseOperation(EXIT_ON_CLOSE);
 
             new Timer(300, e -> trackActiveWindow()).start();
@@ -81,7 +80,7 @@ public class MainWindow extends JFrame {
     }
 
     private static JMenu menu(String text, int mnemonic) {
-        JMenu menu = new JMenu(text);
+        JMenu menu = new JMenu(Hud.caps(text));
         menu.setMnemonic(mnemonic);
         return menu;
     }
@@ -90,9 +89,9 @@ public class MainWindow extends JFrame {
         return MenuItemConstructor.get(desktop);
     }
 
-    private JMenuItem fileItem(String text, String[] icon, String hintText, Callable<FileFrame> create) {
+    private JMenuItem fileItem(String text, HudIcons icon, String hintText, Callable<FileFrame> create) {
         JMenuItem item = items().fileCreateItem(text, create);
-        if (icon != null) item.setIcon(PixelIcons.get(icon));
+        if (icon != null) item.setIcon(HudIcons.get(icon));
         return hint(item, hintText);
     }
 
@@ -155,19 +154,19 @@ public class MainWindow extends JFrame {
         // File
         JMenu file = menu("File", KeyEvent.VK_F);
         JMenu create = hint(menu("New", KeyEvent.VK_N), "Create a new file");
-        newText = fileItem("Text file", PixelIcons.TEXT, "Create an empty text file", TextFileFrame::createEmpty);
+        newText = fileItem("Text file", HudIcons.TEXT, "Create an empty text file", TextFileFrame::createEmpty);
         newText.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, InputEvent.CTRL_DOWN_MASK));
         create.add(newText);
-        create.add(fileItem("Binary file", PixelIcons.BINARY, "Create an empty binary file, edited as hex", BinaryFileFrame::createEmpty));
+        create.add(fileItem("Binary file", HudIcons.BINARY, "Create an empty binary file, edited as hex", BinaryFileFrame::createEmpty));
 
         JMenu open = hint(menu("Open", KeyEvent.VK_O), "Open a file from disk");
-        openText = fileItem("Text file (.txt)...", PixelIcons.TEXT, "Open a file and show it as text", () -> TextFileFrame.createFromFile(this));
+        openText = fileItem("Text file (.txt)...", HudIcons.TEXT, "Open a file and show it as text", () -> TextFileFrame.createFromFile(this));
         openText.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, InputEvent.CTRL_DOWN_MASK));
         open.add(openText);
-        open.add(fileItem("Binary file (.bin)...", PixelIcons.BINARY, "Open a file and show its bytes as hex", () -> BinaryFileFrame.createFromFile(this)));
-        open.add(fileItem("Image (.png, .bmp)...", PixelIcons.IMAGE, "Open a picture; its pixels can be encrypted", () -> ImageFileFrame.createFromFile(this)));
+        open.add(fileItem("Binary file (.bin)...", HudIcons.BINARY, "Open a file and show its bytes as hex", () -> BinaryFileFrame.createFromFile(this)));
+        open.add(fileItem("Image (.png, .bmp)...", HudIcons.IMAGE, "Open a picture; its pixels can be encrypted", () -> ImageFileFrame.createFromFile(this)));
 
-        JMenuItem saveAs = hint(new JMenuItem("Save As...", PixelIcons.get(PixelIcons.SAVE)), "Save the active file to disk");
+        JMenuItem saveAs = hint(new JMenuItem("Save As...", HudIcons.get(HudIcons.SAVE)), "Save the active file to disk");
         saveAs.setMnemonic(KeyEvent.VK_A);
         saveAs.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
         saveAs.addActionListener(e -> withActiveFile(FileFrame::saveAs));
@@ -262,6 +261,14 @@ public class MainWindow extends JFrame {
                 window.add(hint(action("Tile", KeyEvent.VK_T, e1 -> tile()), "Arrange the windows side by side"));
                 window.add(hint(action("Minimize All", KeyEvent.VK_M, e1 -> forEachFrame(f -> setIcon(f, true))), "Minimize every window"));
                 window.add(hint(action("Close All", KeyEvent.VK_A, e1 -> forEachFrame(JInternalFrame::doDefaultCloseAction)), "Close every window (asks to save changes)"));
+                window.addSeparator();
+                JCheckBoxMenuItem crt = new JCheckBoxMenuItem("CRT Scanlines", scanlines.isEnabled());
+                crt.setMnemonic(KeyEvent.VK_S);
+                crt.addActionListener(e1 -> {
+                    scanlines.setEnabled(crt.isSelected());
+                    Retro.setScanlines(crt.isSelected());
+                });
+                window.add(hint(crt, "Show or hide the scanlines of the old monitor"));
                 JInternalFrame[] frames = desktop.getAllFrames();
                 if (frames.length > 0) window.addSeparator();
                 for (int i = 0; i < frames.length; i++) {
@@ -287,7 +294,7 @@ public class MainWindow extends JFrame {
     private JMenu createHelpMenu() {
         JMenu help = menu("Help", KeyEvent.VK_H);
         readme = items().fileCreateItem("ReadMe", TextFileFrame::createReadme);
-        readme.setIcon(PixelIcons.get(PixelIcons.HELP));
+        readme.setIcon(HudIcons.get(HudIcons.HELP));
         readme.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F1, 0));
         help.add(hint(readme, "Open the short introduction to LitoreR"));
         help.add(hint(action("Welcome Screen", KeyEvent.VK_W, e -> showWelcome()), "Show the start screen with quick links"));
@@ -310,30 +317,29 @@ public class MainWindow extends JFrame {
         JToolBar bar = new JToolBar();
         bar.setFloatable(false);
         bar.setBorder(new javax.swing.border.CompoundBorder(
-                new javax.swing.border.MatteBorder(0, 0, 1, 0, Retro.SHADOW),
-                new javax.swing.border.CompoundBorder(new javax.swing.border.MatteBorder(0, 0, 1, 0, Color.WHITE),
-                        new javax.swing.border.EmptyBorder(2, 2, 2, 2))));
+                new javax.swing.border.MatteBorder(0, 0, 1, 0, Retro.LINE),
+                new javax.swing.border.EmptyBorder(3, 4, 3, 4)));
 
-        bar.add(tool("New", PixelIcons.NEW, "Create an empty text file (Ctrl+N)", e -> newText.doClick(), false));
-        bar.add(tool("Open", PixelIcons.OPEN, "Open a file as text (Ctrl+O); more formats in File > Open", e -> openText.doClick(), false));
-        bar.add(tool("Save", PixelIcons.SAVE, "Save the active file (Ctrl+S)", e -> withActiveFile(FileFrame::saveAs), true));
+        bar.add(tool("New", HudIcons.NEW, "Create an empty text file (Ctrl+N)", e -> newText.doClick(), false));
+        bar.add(tool("Open", HudIcons.OPEN, "Open a file as text (Ctrl+O); more formats in File > Open", e -> openText.doClick(), false));
+        bar.add(tool("Save", HudIcons.SAVE, "Save the active file (Ctrl+S)", e -> withActiveFile(FileFrame::saveAs), true));
         bar.addSeparator();
-        bar.add(dropDown("Encrypt", PixelIcons.LOCK, "Encrypt the active file: choose a cipher and a mode",
+        bar.add(dropDown("Encrypt", HudIcons.LOCK, "Encrypt the active file: choose a cipher and a mode",
                 p -> cipherModes(p::add, "Encrypt", MenuItemConstructor.Mode.ENCRYPT), true));
-        bar.add(dropDown("Decrypt", PixelIcons.UNLOCK, "Decrypt the active file: choose a cipher and a mode",
+        bar.add(dropDown("Decrypt", HudIcons.UNLOCK, "Decrypt the active file: choose a cipher and a mode",
                 p -> cipherModes(p::add, "Decrypt", MenuItemConstructor.Mode.DECRYPT), true));
         bar.addSeparator();
-        bar.add(tool("Hash", PixelIcons.HASH, "Compute the Streebog-256 hash of the active file", e -> hashItem.doClick(), true));
-        bar.add(dropDown("Sign", PixelIcons.SIGN, "Compute a CMAC tag of the active file", p -> signItems(p::add), true));
+        bar.add(tool("Hash", HudIcons.HASH, "Compute the Streebog-256 hash of the active file", e -> hashItem.doClick(), true));
+        bar.add(dropDown("Sign", HudIcons.SIGN, "Compute a CMAC tag of the active file", p -> signItems(p::add), true));
         bar.addSeparator();
-        bar.add(dropDown("Visualize", PixelIcons.MONITOR, "Step through an algorithm round by round",
+        bar.add(dropDown("Visualize", HudIcons.MONITOR, "Step through an algorithm round by round",
                 p -> visualizationItems(p::add, false), false));
         bar.add(Box.createHorizontalGlue());
-        bar.add(tool("Help", PixelIcons.HELP, "Open the ReadMe (F1)", e -> readme.doClick(), false));
+        bar.add(tool("Help", HudIcons.HELP, "Open the ReadMe (F1)", e -> readme.doClick(), false));
         return bar;
     }
 
-    private ToolButton tool(String text, String[] icon, String hintText, java.awt.event.ActionListener action, boolean needsFile) {
+    private ToolButton tool(String text, HudIcons icon, String hintText, java.awt.event.ActionListener action, boolean needsFile) {
         ToolButton b = new ToolButton(text, icon, hintText, true);
         b.addActionListener(action);
         if (needsFile) fileCommands.add(b);
@@ -341,8 +347,8 @@ public class MainWindow extends JFrame {
     }
 
     /** A toolbar button that drops down a menu built on demand. */
-    private ToolButton dropDown(String text, String[] icon, String hintText, Consumer<JPopupMenu> fill, boolean needsFile) {
-        ToolButton b = new ToolButton(text + " \u25BE", icon, hintText, true);
+    private ToolButton dropDown(String text, HudIcons icon, String hintText, Consumer<JPopupMenu> fill, boolean needsFile) {
+        ToolButton b = new ToolButton(text + " \u25BC", icon, hintText, true);
         b.addActionListener(e -> {
             JPopupMenu popup = new JPopupMenu();
             fill.accept(popup);
@@ -447,23 +453,23 @@ public class MainWindow extends JFrame {
             }
         }
         new WelcomeFrame(List.of(
-                new WelcomeFrame.Item(PixelIcons.NEW, "Create a text file",
+                new WelcomeFrame.Item(HudIcons.NEW, "Create a text file",
                         "Start with an empty text file. Type a message, then encrypt, hash or sign it "
                                 + "with the buttons on the toolbar.", () -> newText.doClick()),
-                new WelcomeFrame.Item(PixelIcons.OPEN, "Open a file",
+                new WelcomeFrame.Item(HudIcons.OPEN, "Open a file",
                         "Open a text file from disk. Binary files and images can be opened from File > Open.\n\n"
                                 + "Tip: encrypt an image in ECB mode and look at the result.", () -> openText.doClick()),
-                new WelcomeFrame.Item(PixelIcons.MONITOR, "Kuznyechik round",
+                new WelcomeFrame.Item(HudIcons.MONITOR, "Kuznyechik round",
                         "Step through one round of Kuznyechik (GOST R 34.12-2015): the X, S and L "
                                 + "transformations applied to a 128-bit block.", () -> kuznyechikRound.doClick()),
-                new WelcomeFrame.Item(PixelIcons.MONITOR, "Magma round",
+                new WelcomeFrame.Item(HudIcons.MONITOR, "Magma round",
                         "Follow one Feistel round of Magma: addition modulo 2^32 with the round key, "
                                 + "S-box substitution, a cyclic shift by 11 bits and XOR.", () -> magmaRound.doClick()),
-                new WelcomeFrame.Item(PixelIcons.HASH, "Streebog hash",
+                new WelcomeFrame.Item(HudIcons.HASH, "Streebog hash",
                         "A guided three-stage walkthrough of the Streebog-256 hash function "
                                 + "(GOST R 34.11-2012). Create or open a file first: it is the message.",
                         () -> streebogVisual.doClick()),
-                new WelcomeFrame.Item(PixelIcons.HELP, "Read the ReadMe",
+                new WelcomeFrame.Item(HudIcons.HELP, "Read the ReadMe",
                         "A short introduction to LitoreR. You can open it again at any time with F1.",
                         () -> readme.doClick())
         )).showOn(desktop);
