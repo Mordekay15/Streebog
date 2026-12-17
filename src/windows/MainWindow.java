@@ -33,8 +33,7 @@ public class MainWindow extends JFrame {
 
     /** Commands that need an open file; greyed out when there is none. */
     private final List<Component> fileCommands = new ArrayList<>();
-    private JInternalFrame lastActive;
-    private String lastTitle;
+    private String lastInfo;
 
     // Items the toolbar and the Welcome screen trigger.
     private JMenuItem newText, openText, readme, hashItem, kuznyechikRound, magmaRound, streebogVisual;
@@ -375,14 +374,12 @@ public class MainWindow extends JFrame {
         if (f != null && (f.isClosed() || f.getParent() == null)) f = null;
         FileFrame file = activeFile();
         for (Component c : fileCommands) c.setEnabled(file != null);
-        String title = f == null ? null : f.getTitle();
-        if (f == lastActive && java.util.Objects.equals(title, lastTitle)) return;
-        lastActive = f;
-        lastTitle = title;
-        if (f == null) {
-            statusBar.setInfo("No file open");
-        } else {
-            statusBar.setInfo(f instanceof FileFrame shown ? String.format("%s  (%,d bytes)", f.getTitle(), shown.getSizeInBytes()) : f.getTitle());
+        String info = f == null ? "No file open"
+                : f instanceof FileFrame shown ? String.format("%s  (%,d bytes)", f.getTitle(), shown.getSizeInBytes())
+                : f.getTitle();
+        if (!info.equals(lastInfo)) {
+            lastInfo = info;
+            statusBar.setInfo(info);
         }
     }
 

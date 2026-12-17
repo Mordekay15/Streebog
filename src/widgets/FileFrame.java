@@ -114,17 +114,21 @@ public abstract class FileFrame extends JInternalFrame implements InternalFrameL
         updateSize();
     }
 
-    /** The size shown in the window's toolbar and the status bar. */
+    private int sizeInBytes;
+
+    /** The size shown in the window's toolbar and the status bar, as of the last change. */
     public int getSizeInBytes() {
-        try {
-            return getByteContent().length;
-        } catch (RuntimeException e) {
-            return 0;
-        }
+        return sizeInBytes;
     }
 
     private void updateSize() {
-        int size = getSizeInBytes();
+        int size;
+        try {
+            size = getByteContent().length;
+        } catch (RuntimeException e) {
+            size = 0;
+        }
+        sizeInBytes = size;
         sizeLabel.setText(String.format("%,d byte%s", size, size == 1 ? "" : "s"));
     }
 
