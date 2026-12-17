@@ -23,12 +23,7 @@ public class GeneralExecutor extends SwingWorker<byte[], Object> {
         this.payload = payload;
         this.callback = callback;
 
-        this.dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(parentComponent), process + "...");
-        JProgressBar progressBar = new JProgressBar(JProgressBar.HORIZONTAL);
-        progressBar.setIndeterminate(true);
-        dialog.setLayout(new FlowLayout(FlowLayout.LEFT));
-        dialog.add(progressBar);
-        dialog.pack();
+        this.dialog = ui.RetroDialogs.progress(parentComponent, process + "...");
     }
 
     @Override

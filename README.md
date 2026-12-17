@@ -15,6 +15,7 @@
 
 - [About](#about)
 - [Features](#features)
+- [Using LitoreR](#using-litorer)
 - [Implemented Algorithms](#implemented-algorithms)
 - [Visualizations](#visualizations)
 - [Project Structure](#project-structure)
@@ -34,8 +35,10 @@ through them round by round: expand a key and watch each round key appear,
 step forward and backward through a Feistel network, or follow a message
 through all three stages of a hash computation.
 
-The application ships as an MDI workspace — files, encryption dialogs, and
-visualization windows all open as internal frames inside a single desktop pane.
+The application ships as an MDI workspace — files and visualization windows all
+open as internal frames inside a single desktop pane, dressed in a classic
+Windows 95/98-style theme of its own (bevelled grey chrome, navy gradient title
+bars, a teal desktop and pixel-art icons) that looks the same on every platform.
 
 > **Note**
 > This is an educational project. The implementations are written for clarity
@@ -53,7 +56,7 @@ visualization windows all open as internal frames inside a single desktop pane.
 | **Hashing** | Streebog-256 |
 | **Authentication** | Message signing, HMAC-256 built on Streebog |
 | **Visualization** | Interactive step-through of round transformations, key expansion, and hashing |
-| **Analysis** | Partial-key recovery from a key template with `*` wildcards |
+| **Analysis** | Brute-force recovery of unknown key bytes marked with `*`, with progress, time left and Cancel |
 
 ### Supported Modes of Operation
 
@@ -70,6 +73,37 @@ Three padding procedures are available (`algorithms/Padding.java`):
 - **Procedure 1** — append zero bytes
 - **Procedure 2** — append `0x80` followed by zero bytes
 - **Procedure 3** — variant retained for compatibility
+
+---
+
+## Using LitoreR
+
+- **Welcome screen** — on start-up a welcome window offers the most common
+  first steps and describes each one as you point at it. Untick *Show this
+  screen each time LitoreR starts* to skip it; reopen it from
+  `Help → Welcome Screen`.
+- **Toolbar** — New, Open and Save, plus drop-down buttons for Encrypt,
+  Decrypt, Sign and Visualize and a one-click Streebog hash. Commands that need
+  a file are greyed out until one is open.
+- **Status bar** — explains the menu item or button under the pointer, shows
+  the active window and its size in bytes, and a clock.
+- **File windows** — each has its own Save button, a *Hex* toggle for text
+  files and a live byte count. Results of encryption, hashing and so on open in
+  new windows marked as unsaved, and closing an unsaved window asks whether to
+  save it first.
+- **Key forms** — show the expected length of every key, IV and data field,
+  offer a *Random* button, and name the padding procedures in plain words.
+- **Window menu** — Cascade, Tile, Minimize All, Close All and a numbered list
+  of open windows.
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+N` / `Ctrl+O` | New / open text file |
+| `Ctrl+S` | Save the active file as… |
+| `Ctrl+H` | Toggle hex view |
+| `F1` | ReadMe |
+| `→` / `←` | Next / previous step in a visualization |
+| `Page Down` / `Page Up` | Next / previous round in a visualization |
 
 ---
 
@@ -127,8 +161,10 @@ Hashing proceeds in three stages:
 ## Visualizations
 
 Every visualization window supports stepping **forward and backward** through
-the algorithm, with intermediate values shown in hexadecimal and colour-coded
-by role.
+the algorithm (with the arrow and Page Up/Down keys as well as the buttons),
+with intermediate values shown in hexadecimal and colour-coded by role.
+Visualizations open as windows on the desktop next to your files; if one is
+larger than the desktop it gets scroll bars.
 
 | Menu path | What it shows |
 |---|---|
@@ -156,6 +192,9 @@ src/
 ├── mac/                     # HMAC over Streebog
 ├── statement/               # State / StateManager — records intermediate
 │                            # values so visualizations can replay them
+├── ui/                      # The retro look and feel (RetroLookAndFeel, Bevel,
+│                            # pixel icons), toolbar buttons, status bar,
+│                            # welcome screen, dialogs and RetroWindow
 ├── utils/                   # Conversions, Computing, Generation, OSInfo,
 │                            # StreebogConstants, RoundedBorder
 ├── visuals/                 # Input dialog and menu item constructors

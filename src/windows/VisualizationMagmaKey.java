@@ -3,6 +3,9 @@ package windows;
 import statement.State;
 import utils.Conversions;
 
+import ui.Retro;
+import ui.RetroWindow;
+
 import javax.swing.*;
 import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
@@ -19,13 +22,13 @@ import java.util.List;
 import static utils.OSInfo.*;
 import static utils.OSInfo.isUnix;
 
-public class VisualizationMagmaKey extends JDialog {
+public class VisualizationMagmaKey extends RetroWindow {
     private int currentId = 1;
     private int keyCounter = 1;
     private int fontSize = 14;
     private final List<State> stateList;
-    private final JButton next = new JButton(">>");
-    private final JButton previous = new JButton("<<");
+    private final JButton next = new JButton("Next round >>");
+    private final JButton previous = new JButton("<< Previous round");
 
     private final JLabel stage = new JLabel("Round #_", SwingConstants.CENTER);
 
@@ -34,9 +37,9 @@ public class VisualizationMagmaKey extends JDialog {
     private final JButton genKeyHint = new JButton("Round key schedule diagram");
 
     public VisualizationMagmaKey(Component owner, State state, byte[] result) {
-        super((Frame) SwingUtilities.getWindowAncestor(owner), "Round Key Expansion Visualization - Magma Cipher", false);
+        super(owner, "Round Key Expansion Visualization - Magma Cipher");
         stateList = createStateList(state);
-        Font font = new Font("Arial", Font.BOLD, fontSize);
+        Font font = Retro.font(Font.BOLD, fontSize);
 
         fieldRoundKey.setEditable(false);
 
@@ -44,15 +47,15 @@ public class VisualizationMagmaKey extends JDialog {
         previous.addActionListener(e -> setCurrentIdPrev(currentId - 1));
 
         stage.setFont(font);
-        stage.setForeground(Color.BLUE);
+        stage.setForeground(Retro.NAVY);
         genKeyHint.setFont(font);
         next.setFont(font);
         previous.setFont(font);
-        next.setForeground(Color.BLUE);
-        previous.setForeground(Color.BLUE);
+        next.setForeground(Retro.NAVY);
+        previous.setForeground(Retro.NAVY);
         previous.setEnabled(false);
 
-        fieldRoundKey.setBackground(Color.getHSBColor(0.016f, 0.11f, 1.f));
+        fieldRoundKey.setBackground(Retro.PAPER);
         genKeyHint.addActionListener(e -> {
             try {
                 Hint1();
@@ -154,13 +157,13 @@ public class VisualizationMagmaKey extends JDialog {
             next.setEnabled(!current.getName().equals("Round key part 31"));
             previous.setEnabled(id != 1);
 
-            Font font = new Font("Arial", Font.BOLD, fontSize);
+            Font font = Retro.font(Font.BOLD, fontSize);
             if (current.getName().equals("Round key part " + (keyCounter - 2))) {
                 fieldRoundKey.setText(null);
                 fieldRoundKey.setFont(font);
-                Style styleRed = getStyleText(fieldRoundKey, Color.RED);
+                Style styleRed = getStyleText(fieldRoundKey, Retro.MAROON);
                 Style styleBlack = getStyleText(fieldRoundKey, Color.BLACK);
-                Style styleBlue = getStyleText(fieldRoundKey, Color.BLUE);
+                Style styleBlue = getStyleText(fieldRoundKey, Retro.NAVY);
                 insertColorText(fieldRoundKey, styleRed, "Secret key:");
                 insertColorText(fieldRoundKey, styleBlack, " " + String.valueOf(Conversions.hex(current.getBefore())));
                 insertColorText(fieldRoundKey, styleBlue, "\n\nRound key:");
@@ -180,9 +183,9 @@ public class VisualizationMagmaKey extends JDialog {
             previous.setEnabled(id != 1);
             if (current.getName().equals("Round key part " + keyCounter)) {
                 fieldRoundKey.setText(null);
-                Style styleRed = getStyleText(fieldRoundKey, Color.RED);
+                Style styleRed = getStyleText(fieldRoundKey, Retro.MAROON);
                 Style styleBlack = getStyleText(fieldRoundKey, Color.BLACK);
-                Style styleBlue = getStyleText(fieldRoundKey, Color.BLUE);
+                Style styleBlue = getStyleText(fieldRoundKey, Retro.NAVY);
                 insertColorText(fieldRoundKey, styleRed, "Secret key:");
                 insertColorText(fieldRoundKey, styleBlack, " " + String.valueOf(Conversions.hex(current.getBefore())));
                 insertColorText(fieldRoundKey, styleBlue, "\n\nRound key:");

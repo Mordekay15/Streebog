@@ -20,13 +20,7 @@ public class VisualizationStreebogExecutor extends SwingWorker<byte[], Object> {
         this.streebog = streebog;
         this.data = data;
 
-        this.dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(parentComponent), "Hashing");
-
-        JProgressBar progressBar = new JProgressBar(JProgressBar.HORIZONTAL);
-        progressBar.setIndeterminate(true);
-        dialog.setLayout(new FlowLayout(FlowLayout.LEFT));
-        dialog.add(progressBar);
-        dialog.pack();
+        this.dialog = ui.RetroDialogs.progress(parentComponent, "Hashing with Streebog...");
 
     }
     @Override

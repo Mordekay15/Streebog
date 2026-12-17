@@ -1,15 +1,19 @@
 package widgets;
 
+import ui.PixelIcons;
+import ui.Retro;
+import ui.RetroButtonUI;
+import ui.ToolButton;
 import utils.Conversions;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 import javax.swing.filechooser.FileFilter;
 import java.awt.*;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.beans.PropertyVetoException;
 import java.io.File;
 import java.io.IOException;
@@ -21,7 +25,7 @@ import java.util.Objects;
 import java.util.Random;
 
 
-public abstract class FileFrame extends JInternalFrame implements PropertyChangeListener, InternalFrameListener {
+public abstract class FileFrame extends JInternalFrame implements InternalFrameListener {
     private static final int STEP_X = 30;
     private static final int STEP_Y = 20;
     private static Point latest = new Point();
@@ -33,6 +37,25 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
     protected boolean isBinary = false;
     protected Path backup = null;
     protected String name, type;
+    /** True when the content differs from what is on disk (typed text, or a fresh result). */
+    protected boolean modified = false;
+    private final JToggleButton viewToggle = new JToggleButton("Hex");
+    private final JLabel sizeLabel = new JLabel();
+    private final DocumentListener changeTracker = new DocumentListener() {
+        @Override
+        public void insertUpdate(DocumentEvent e) {
+            changed();
+        }
+
+        @Override
+        public void removeUpdate(DocumentEvent e) {
+            changed();
+        }
+
+        @Override
+        public void changedUpdate(DocumentEvent e) {
+        }
+    };
 
     protected FileFrame(String name, String type) {
         this.name = name;
@@ -42,13 +65,83 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
         this.iconable = true;
 
         this.container = new JPanel(new BorderLayout());
-        this.container.setBorder(new EmptyBorder(2, 2, 2, 2));
+        this.container.setBackground(Color.WHITE);
         JScrollPane scroll = new JScrollPane(container);
-        add(scroll);
+        setLayout(new BorderLayout());
+        add(createToolBar(), BorderLayout.NORTH);
+        add(scroll, BorderLayout.CENTER);
+        setFrameIcon(PixelIcons.get(switch (type) {
+            case "binary" -> PixelIcons.BINARY;
+            case "image" -> PixelIcons.IMAGE;
+            default -> PixelIcons.TEXT;
+        }));
 
-        addPropertyChangeListener(this);
         addInternalFrameListener(this);
         setDefaultCloseOperation(JInternalFrame.DO_NOTHING_ON_CLOSE);
+    }
+
+    private JToolBar createToolBar() {
+        JToolBar bar = new JToolBar();
+        bar.setFloatable(false);
+        ToolButton save = new ToolButton("Save", PixelIcons.SAVE, "Save this file to disk", false);
+        save.addActionListener(e -> saveAs());
+        bar.add(save);
+        bar.addSeparator();
+        RetroButtonUI.makeFlat(viewToggle);
+        viewToggle.setToolTipText("Show the raw bytes as hexadecimal");
+        viewToggle.addActionListener(e -> toggleView());
+        bar.add(viewToggle);
+        bar.add(Box.createHorizontalGlue());
+        sizeLabel.setForeground(Retro.SHADOW);
+        bar.add(sizeLabel);
+        bar.add(Box.createHorizontalStrut(4));
+        return bar;
+    }
+
+    /** Whether this window can switch between its normal view and a hex dump. */
+    public boolean canToggleView() {
+        return true;
+    }
+
+    public void toggleView() {
+        if (!canToggleView()) return;
+        byte[] content = getByteContent();
+        if (isBinary) switchToFormat(content);
+        else switchToBinary(content);
+        viewToggle.setSelected(isBinary);
+        container.revalidate();
+        container.repaint();
+        updateSize();
+    }
+
+    /** The size shown in the window's toolbar and the status bar. */
+    public int getSizeInBytes() {
+        try {
+            return getByteContent().length;
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
+    private void updateSize() {
+        int size = getSizeInBytes();
+        sizeLabel.setText(String.format("%,d byte%s", size, size == 1 ? "" : "s"));
+    }
+
+    private void changed() {
+        modified = true;
+        SwingUtilities.invokeLater(this::updateSize);
+    }
+
+    /** Starts tracking edits of a text component in this window. */
+    protected void track(javax.swing.text.JTextComponent text) {
+        text.getDocument().addDocumentListener(changeTracker);
+    }
+
+    /** Marks a freshly computed result as not yet saved. */
+    protected <T extends FileFrame> T unsaved(T frame) {
+        frame.modified = true;
+        return frame;
     }
 
 
@@ -93,12 +186,12 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
 
     protected void switchToBinary(byte[] content) {
         isBinary = true;
-        resizable = false;
         container.removeAll();
         bytes = new HexTextArea(Conversions.hex(content), 25, 20);
         bytes.setEditable(isEditable());
         bytes.setLineWrap(true);
         bytes.setWrapStyleWord(true);
+        track(bytes);
         container.add(bytes);
     }
 
@@ -122,9 +215,18 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
         return backup == null || Files.isWritable(backup);
     }
 
+    private void updateTitle() {
+        String kind = type.substring(0, 1).toUpperCase() + type.substring(1);
+        setTitle(name + " - " + kind + (isEditable() ? "" : " [Read-Only]"));
+    }
+
     private void display(int parentWidth, int parentHeight) {
-        setSize(getDimension());
-        title = name + " (" + (isEditable() ? "editable" : "read-only") + ") - " + type;
+        Dimension size = getDimension();
+        setSize(Math.max(size.width, 300), size.height + 34);
+        updateTitle();
+        viewToggle.setSelected(isBinary);
+        viewToggle.setVisible(canToggleView());
+        updateSize();
 
         int newWidth = latest.x + getWidth();
         int newHeight = latest.y + getHeight();
@@ -147,72 +249,33 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
         }
     }
 
-//    TODO: previous version (original version (saving with a new name))
-
-//    private void save() throws IOException {
-//        if (backup == null || !Files.isWritable(backup)) {
-//            JFileChooser fileChooser = new JFileChooser();
-//            fileChooser.setDialogTitle("Choose where to save the file");
-//            fileChooser.setApproveButtonText("Save file");
-//            fileChooser.setSelectedFile(Path.of(System.getProperty("user.home"), this.name).toFile());
-//            int result = fileChooser.showOpenDialog(this);
-//            if (result == JFileChooser.APPROVE_OPTION) {
-//                backup = fileChooser.getSelectedFile().toPath();
-//            } else throw new IOException("No file selected");
-//        }
-//        if (Files.isWritable(backup)) {
-//            Files.write(backup, getAllByteContent());
-//        } else throw new IOException("The file cannot be written");
-//    }
-
-//    TODO: main save version (implemented)
-    private void save() throws IOException {
+    /** Asks where to save the file and writes it. Returns false if the user cancelled or it failed. */
+    public boolean saveAs() {
         JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setDialogTitle("Choose where to save the file");
-        fileChooser.setApproveButtonText("Save file");
+        fileChooser.setDialogTitle("Save As");
+        File suggested = backup != null ? backup.toFile() : new File(fileChooser.getCurrentDirectory(), name);
+        fileChooser.setSelectedFile(suggested);
 
-        int result = fileChooser.showSaveDialog(this);
-        if (result == JFileChooser.APPROVE_OPTION) {
-            File selectedFile = fileChooser.getSelectedFile();
-            String fileName = selectedFile.getName();
-            String filePath = selectedFile.getParent();
-
-            String newFileName = fileName.substring(0, fileName.lastIndexOf(".")) + getFileExtension(fileName);
-            File newFile = new File(filePath, newFileName);
-
-            backup = newFile.toPath();
-            Files.write(backup, getAllByteContent());
-        } else {
-            throw new IOException("No file selected");
+        if (fileChooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return false;
         }
-    }
-
-    private String getFileExtension(String fileName) {
-        int extensionIndex = fileName.lastIndexOf(".");
-        if (extensionIndex >= 0) {
-            return fileName.substring(extensionIndex);
+        Path target = fileChooser.getSelectedFile().toPath();
+        if (Files.exists(target) && !target.equals(backup)) {
+            int replace = JOptionPane.showConfirmDialog(this, target.getFileName() + " already exists.\nDo you want to replace it?",
+                    "Save As", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (replace != JOptionPane.YES_OPTION) return false;
         }
-        return "";
-    }
-
-
-    @Override
-    public void propertyChange(PropertyChangeEvent evt) {
         try {
-            if (JInternalFrame.IS_MAXIMUM_PROPERTY.equals(evt.getPropertyName()) && (boolean) evt.getNewValue()) {
-                setMaximum(false);
-                save();
-            } else if (JInternalFrame.IS_ICON_PROPERTY.equals(evt.getPropertyName()) && (boolean) evt.getNewValue()) {
-                setIcon(false);
-                if (isBinary) {
-                    switchToFormat(getByteContent());
-                } else switchToBinary(getByteContent());
-            }
-        } catch (PropertyVetoException e) {
-            throw new RuntimeException(e);
+            Files.write(target, getAllByteContent());
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "The file cannot be saved\n" + ex.getMessage());
+            JOptionPane.showMessageDialog(this, "The file cannot be saved:\n" + ex.getMessage(), "Save As", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
+        backup = target;
+        name = target.getFileName().toString();
+        modified = false;
+        updateTitle();
+        return true;
     }
 
     @Override
@@ -221,26 +284,21 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
 
     @Override
     public void internalFrameClosing(InternalFrameEvent e) {
-        if (!isEditable()) {
+        if (!modified || !isEditable()) {
             dispose();
             return;
         }
 
-        int close = JOptionPane.showConfirmDialog(this, "Save the file before closing?", "Save file", JOptionPane.YES_NO_OPTION);
-        if (close == JOptionPane.NO_OPTION) {
+        int answer = JOptionPane.showConfirmDialog(this, "Do you want to save the changes to " + name + "?", "LitoreR",
+                JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (answer == JOptionPane.NO_OPTION || (answer == JOptionPane.YES_OPTION && saveAs())) {
             dispose();
-            return;
         }
+    }
 
-        try {
-            save();
-            dispose();
-        } catch (IOException ex) {
-            int closeForce = JOptionPane.showConfirmDialog(this, ex, "Close anyway", JOptionPane.YES_NO_OPTION);
-            if (closeForce == JOptionPane.YES_OPTION) {
-                dispose();
-            }
-        }
+    @Override
+    public void internalFrameActivated(InternalFrameEvent e) {
+        updateSize();
     }
 
     @Override
@@ -255,9 +313,6 @@ public abstract class FileFrame extends JInternalFrame implements PropertyChange
     public void internalFrameDeiconified(InternalFrameEvent e) {
     }
 
-    @Override
-    public void internalFrameActivated(InternalFrameEvent e) {
-    }
 
     @Override
     public void internalFrameDeactivated(InternalFrameEvent e) {

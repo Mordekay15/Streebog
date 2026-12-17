@@ -3,6 +3,9 @@ package windows;
 import statement.State;
 import utils.Conversions;
 
+import ui.Retro;
+import ui.RetroWindow;
+
 import javax.swing.*;
 import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
@@ -16,7 +19,7 @@ import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.List;
 
-public class VisualizationKuznyechikRegister extends JDialog {
+public class VisualizationKuznyechikRegister extends RetroWindow {
     private int currentId = 3;
     private int lcIdx = 0;
     private int roundIdx = 1;
@@ -25,10 +28,10 @@ public class VisualizationKuznyechikRegister extends JDialog {
     private final JTree tree;
 
     private JTextPane textPaneLinearConvert = new JTextPane();
-    private final JButton nextStep = new JButton(">");
-    private final JButton nextRound = new JButton(">>");
-    private final JButton prevRound = new JButton("<<");
-    private final JButton prevStep = new JButton("<");
+    private final JButton nextStep = new JButton("Next step >");
+    private final JButton nextRound = new JButton("Next round >>");
+    private final JButton prevRound = new JButton("<< Previous round");
+    private final JButton prevStep = new JButton("< Previous step");
 
     private int roundArrIdx = 0;
     private int fontSize = 14;
@@ -39,19 +42,19 @@ public class VisualizationKuznyechikRegister extends JDialog {
 
 
     public VisualizationKuznyechikRegister(Component owner, State state, byte[] result) {
-        super((Frame) SwingUtilities.getWindowAncestor(owner), "Shift Register Visualization - Kuznyechik Cipher", false);
-        Font font = new Font("Arial", Font.BOLD, fontSize);
+        super(owner, "Shift Register Visualization - Kuznyechik Cipher");
+        Font font = Retro.font(Font.BOLD, fontSize);
         stateList = createStateList(state);
 
-        nextRound.setForeground(Color.BLUE);
-        prevRound.setForeground(Color.BLUE);
+        nextRound.setForeground(Retro.NAVY);
+        prevRound.setForeground(Retro.NAVY);
 
-        nextStep.setForeground(Color.RED);
-        prevStep.setForeground(Color.RED);
+        nextStep.setForeground(Retro.MAROON);
+        prevStep.setForeground(Retro.MAROON);
 
-        step.setForeground(Color.RED);
+        step.setForeground(Retro.MAROON);
 
-        textPaneLinearConvert.setBackground(Color.getHSBColor(0.33f, 0.058f, 1.f));
+        textPaneLinearConvert.setBackground(Retro.WORK);
 
 
         nextStep.setFont(font);
@@ -129,8 +132,8 @@ public class VisualizationKuznyechikRegister extends JDialog {
         State curTemp = stateList.get(3);
 
         textPaneLinearConvert.setText(null);
-        Style styleRed = getStyleText(textPaneLinearConvert, Color.RED);
-        Style styleBlue = getStyleText(textPaneLinearConvert, Color.BLUE);
+        Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
+        Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
 
         insertColorText(textPaneLinearConvert, styleRed, "Register:");
         insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(curTemp.getBefore()));
@@ -159,8 +162,8 @@ public class VisualizationKuznyechikRegister extends JDialog {
                     .equals("Linear convert " + (lcIdx - 1))) {
 
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Color.RED);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Color.BLUE);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current_prev.getBefore()));
@@ -175,8 +178,8 @@ public class VisualizationKuznyechikRegister extends JDialog {
                     .equals("Round " + (roundIdx - 1))) {
 
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Color.RED);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Color.BLUE);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current_prev.getBefore()));
@@ -224,8 +227,8 @@ public class VisualizationKuznyechikRegister extends JDialog {
                 prevRound.setEnabled(true);
 
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Color.RED);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Color.BLUE);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current.getBefore()));
@@ -251,7 +254,7 @@ public class VisualizationKuznyechikRegister extends JDialog {
             }
             if (current.getName().equals("Round 9")) {
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Color.RED);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current.getBefore()));
@@ -286,8 +289,8 @@ public class VisualizationKuznyechikRegister extends JDialog {
                 nextRound.setEnabled(true);
 
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Color.RED);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Color.BLUE);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current.getBefore()));
@@ -327,8 +330,8 @@ public class VisualizationKuznyechikRegister extends JDialog {
             if (current.getName()
                     .equals("Linear convert " + (lcIdx + 1))) {
                 textPaneLinearConvert.setText(null);
-                Style styleRed = getStyleText(textPaneLinearConvert, Color.RED);
-                Style styleBlue = getStyleText(textPaneLinearConvert, Color.BLUE);
+                Style styleRed = getStyleText(textPaneLinearConvert, Retro.MAROON);
+                Style styleBlue = getStyleText(textPaneLinearConvert, Retro.NAVY);
 
                 insertColorText(textPaneLinearConvert, styleRed, "Register:");
                 insertColorText(textPaneLinearConvert, styleRed, " " + Conversions.hex(current.getBefore()));

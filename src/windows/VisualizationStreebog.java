@@ -3,6 +3,9 @@ package windows;
 import statement.State;
 import utils.Conversions;
 
+import ui.Retro;
+import ui.RetroWindow;
+
 import javax.swing.*;
 import javax.swing.Timer;
 import javax.swing.border.Border;
@@ -14,7 +17,7 @@ import java.util.List;
 
 import static java.lang.Thread.sleep;
 
-public class VisualizationStreebog extends JDialog {
+public class VisualizationStreebog extends RetroWindow {
 
     private final int fontSize = 14;
     private final Font font;
@@ -45,8 +48,8 @@ public class VisualizationStreebog extends JDialog {
     private final JButton L = new JButton("L");
     private final JButton E = new JButton("E");
     private final JButton XOR1 = new JButton("XOR");
-    private final JButton nextStep = new JButton(">");
-    private final JButton backStep = new JButton("<");
+    private final JButton nextStep = new JButton("Step >");
+    private final JButton backStep = new JButton("< Step");
     private final JButton back = new JButton("Back");
     ImageIcon icon = new ImageIcon("D:\\IdeaProjects\\Crypto_ETU_1\\src\\main\\resources\\files\\images\\square.png");
     private final JButton square1 = new JButton(icon);
@@ -59,16 +62,16 @@ public class VisualizationStreebog extends JDialog {
     //private String str_h, str_N, str_key, str_m;
     //byte[] null_arr = new byte[64];
     //private String str_afterXOR, str_afterS, str_afterP, str_afterL, str_afterE, str_afterXOR1;
-    Color customBlue = new Color(0xEBFAFF);
-    Color customDarkBlue = new Color(0x84C2D6);
-    Color highlightColor = new Color(0x95E5FF);
+    Color customBlue = Retro.RESULT;
+    Color customDarkBlue = Retro.TEAL;
+    Color highlightColor = new Color(0xA6CAF0);
 
     public VisualizationStreebog(JDesktopPane parent, State state, byte[] result) {
-        super((Frame) SwingUtilities.getWindowAncestor(parent), "Streebog Hash Function Visualization", false);
+        super(parent, "Streebog Hash Function Visualization");
 
         stateList = createStateList(state);
 
-        font = new Font("Arial", Font.BOLD, fontSize);
+        font = Retro.font(Font.BOLD, fontSize);
         layouts = new CardLayout();
         getContentPane().setLayout(layouts);
 
@@ -103,7 +106,6 @@ public class VisualizationStreebog extends JDialog {
         startPanel.add(theory, BorderLayout.NORTH);
 
         JButton nextButton = new JButton("Go to the first stage");
-        nextButton.setBackground(customBlue);
         nextButton.addActionListener(e -> showPanel("initPanel"));
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.add(nextButton);
@@ -140,12 +142,10 @@ public class VisualizationStreebog extends JDialog {
     private JPanel add_buttons(String next, String prev) {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton nextButton = new JButton("Continue");
-        nextButton.setBackground(customBlue);
         nextButton.addActionListener(e -> showPanel(next));
 
         JButton prevButton = new JButton("Back");
         prevButton.addActionListener(e -> showPanel(prev));
-        prevButton.setBackground(customBlue);
 
         buttonPanel.add(prevButton, BorderLayout.WEST);
         buttonPanel.add(nextButton, BorderLayout.EAST);
@@ -187,7 +187,7 @@ public class VisualizationStreebog extends JDialog {
         this.sigma.setText(String.format(html_text, 190, 9, "Sigma: "+ Conversions.hex(stateList.get(11).getBefore())));
         this.m.setText(String.format(html_text, 190, 9, "Data: "+Conversions.hex(stateList.get(2).getBefore())));
 
-        this.stage_number.setFont(new Font("Arial", Font.BOLD, 23));
+        this.stage_number.setFont(Retro.font(Font.BOLD, 23));
         this.stage_number.setText("Stage 2");
         this.afterXOR.setText(null);
         this.afterS.setText(null);
@@ -226,29 +226,18 @@ public class VisualizationStreebog extends JDialog {
         this.square2.setBackground(customDarkBlue);
 
         this.XOR.setBounds(80, 185, 530, 30);
-        this.XOR.setBackground(customDarkBlue);
         this.S.setBounds(80, 265, 530, 30);
-        this.S.setBackground(customDarkBlue);
         this.P.setBounds(80, 345, 530, 30);
-        this.P.setBackground(customDarkBlue);
         this.L.setBounds(80, 425, 530, 30);
-        this.L.setBackground(customDarkBlue);
         this.E.setBounds(80, 505, 530, 30);
-        this.E.setBackground(customDarkBlue);
         this.XOR1.setBounds(80, 585, 530, 30);
-        this.XOR1.setBackground(customDarkBlue);
 
 
         this.back.setBounds(80, 680, 100, 20);
-        this.back.setBackground(customDarkBlue);
         this.backStep.setBounds(230, 680, 100, 20);
-        this.backStep.setBackground(customDarkBlue);
         this.nextStep.setBounds(350, 680, 100, 20);
-        this.nextStep.setBackground(customDarkBlue);
         this.endOfTheBlock.setBounds(500, 680, 150, 20);
-        this.endOfTheBlock.setBackground(customDarkBlue);
         this.help.setBounds(700,680, 100,20);
-        this.help.setBackground(customDarkBlue);
 
         this.afterSquare1.setBounds(80, 120, 530, 50);
         //this.afterSquare1.setBorder(border);
@@ -338,7 +327,6 @@ public class VisualizationStreebog extends JDialog {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.setBackground(Color.WHITE);
         JButton prevButton = new JButton("Back to start");
-        prevButton.setBackground(customBlue);
         prevButton.addActionListener(e -> showPanel("startPanel"));
 
         buttonPanel.add(prevButton, BorderLayout.WEST);

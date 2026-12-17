@@ -164,7 +164,7 @@ public class InputDialogConstructorMagmaRound {
             inputs.add(dataInput);
         }
 
-        int result = JOptionPane.showConfirmDialog(parent, inputs.toArray(), name, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+        int result = ui.RetroDialogs.confirmForm(parent, name, inputs);
         if (result == JOptionPane.OK_OPTION) {
             String resultKey = key.getText();
             if (resultKey.split(" ").length != keyLength) {

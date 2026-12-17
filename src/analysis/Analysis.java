@@ -55,7 +55,6 @@ public final class Analysis {
         List<String> hexValues = new ArrayList<>();
         for (int i = 0; i < 256; i++) {
             hexValues.add(String.format("%02X", i));
-            System.out.println("hex value: " + String.format("%02X", i));
         }
         return hexValues;
     }
@@ -75,10 +74,8 @@ public final class Analysis {
 //    }
 
     private String substantiate(String template, byte[] stars) {
-        System.out.println("template: "+ template);
         for (byte star : stars) {
             template = template.replaceFirst("\\*", String.format("%02X", star));
-            System.out.println("\ntemplate_temp: "+ template);
         }
         return template;
     }

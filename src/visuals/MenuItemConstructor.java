@@ -59,13 +59,26 @@ public class MenuItemConstructor {
         });
     }
 
-    // JDesktopPane keeps returning a frame as "selected" after it has been closed, so ignore closed frames.
     private FileFrame selectedFile() {
-        JInternalFrame frame = target.getSelectedFrame();
-        if (frame == null || frame.isClosed() || frame.getParent() == null) {
-            return null;
+        return currentFile(target);
+    }
+
+    /**
+     * The file the commands work on: the active window if it is a file, otherwise the frontmost open file
+     * (so an open visualization window does not hide the file behind it). JDesktopPane keeps returning a
+     * frame as "selected" after it has been closed, so closed frames are ignored.
+     */
+    public static FileFrame currentFile(JDesktopPane desktop) {
+        JInternalFrame active = desktop.getSelectedFrame();
+        if (active instanceof FileFrame file && isOpen(active)) return file;
+        for (JInternalFrame frame : desktop.getAllFrames()) {   // front to back
+            if (frame instanceof FileFrame file && isOpen(frame)) return file;
         }
-        return (FileFrame) frame;
+        return null;
+    }
+
+    private static boolean isOpen(JInternalFrame frame) {
+        return !frame.isClosed() && frame.getParent() != null;
     }
 
     private JMenuItem encodeItem(String name, AlgorithmHolder holder) {
@@ -144,7 +157,7 @@ public class MenuItemConstructor {
                     Algorithm algo = holder.instantiate(key, analysis.initialVector, analysis.padding);
                     return selected.process(algo.decrypt(selected.getByteContent()), "analyzed");
                 });
-                executor.execute();
+                executor.start();
             }
         });
     }
@@ -155,6 +168,7 @@ public class MenuItemConstructor {
             @Override
             public void actionPerformed(ActionEvent ae) {
                 AbstractMap.SimpleEntry<ECB, byte[]> result = InputDialogConstructorKuznyechikRound.get(target).visualizationDialog(holder);
+                if (result == null) return;
                 VisualizationKuznyechikRoundExecutor executor = new VisualizationKuznyechikRoundExecutor(target, result.getKey(), result.getValue());
                 executor.execute();
             }
@@ -166,6 +180,7 @@ public class MenuItemConstructor {
             @Override
             public void actionPerformed(ActionEvent ae) {
                 AbstractMap.SimpleEntry<ECB, byte[]> result = InputDialogConstructorMagmaRound.get(target).visualizationDialog(holder);
+                if (result == null) return;
                 VisualizationExecutorMagmaRound executor = new VisualizationExecutorMagmaRound(target, result.getKey(), result.getValue());
                 executor.execute();
             }
@@ -177,6 +192,7 @@ public class MenuItemConstructor {
             @Override
             public void actionPerformed(ActionEvent ae) {
                 AbstractMap.SimpleEntry<ECB, byte[]> result = InputDialogConstructorExpandMagmaKey.get(target).visualizationDialog(holder);
+                if (result == null) return;
                 VisualizationExecutorMagmaKey executor = new VisualizationExecutorMagmaKey(target, result.getKey(), result.getValue());
                 executor.execute();
             }
@@ -188,6 +204,7 @@ public class MenuItemConstructor {
             @Override
             public void actionPerformed(ActionEvent ae) {
                 AbstractMap.SimpleEntry<ECB, byte[]> result = InputDialogConstructorExpandKuznyechikKey.get(target).visualizationDialog(holder);
+                if (result == null) return;
                 VisualizationExpandKeyExecutor executor = new VisualizationExpandKeyExecutor(target, result.getKey(), result.getValue());
                 executor.execute();
             }
@@ -199,6 +216,7 @@ public class MenuItemConstructor {
             @Override
             public void actionPerformed(ActionEvent ae) {
                 AbstractMap.SimpleEntry<ECB, byte[]> result = InputDialogConstructor.get(target).visualizationDialog(holder);
+                if (result == null) return;
                 VisualizationRegisterExecutor executor = new VisualizationRegisterExecutor(target, result.getKey(), result.getValue());
                 executor.execute();
             }

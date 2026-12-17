@@ -158,6 +158,6 @@ public class ImageFileFrame extends FileFrame {
 
     @Override
     public ImageFileFrame process(byte[] processed, String code) {
-        return new ImageFileFrame(copyImageReplacingData(processed), name += "_" + code, format);
+        return unsaved(new ImageFileFrame(copyImageReplacingData(processed), name + "_" + code, format));
     }
 }

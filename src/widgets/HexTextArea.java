@@ -1,5 +1,6 @@
 package widgets;
 
+import ui.Retro;
 import utils.Conversions;
 
 import javax.swing.*;
@@ -23,7 +24,7 @@ public class HexTextArea extends JTextArea implements DocumentListener {
 
     private void postConstructor() {
         getDocument().addDocumentListener(this);
-        setFont(new Font(Font.MONOSPACED, Font.PLAIN, getFont().getSize()));
+        setFont(Retro.mono(13));
     }
 
     @Override

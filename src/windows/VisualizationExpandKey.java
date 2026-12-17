@@ -4,6 +4,9 @@ import org.w3c.dom.ls.LSOutput;
 import statement.State;
 import utils.Conversions;
 
+import ui.Retro;
+import ui.RetroWindow;
+
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
@@ -30,7 +33,7 @@ import static utils.OSInfo.*;
 import static utils.OSInfo.isUnix;
 
 
-public class VisualizationExpandKey extends JDialog {
+public class VisualizationExpandKey extends RetroWindow {
     private int currentId = 1;
     private int cComputingIdx = 0;
     private int xorConstantIdx = 0;
@@ -94,24 +97,24 @@ public class VisualizationExpandKey extends JDialog {
     private JTextPane textPaneViz25 = new JTextPane();
 
 
-    private final JButton nextStep = new JButton(">");
-    private final JButton nextRound = new JButton(">>");
-    private final JButton prevRound = new JButton("<<");
-    private final Color colorLightRed = Color.getHSBColor(0.016f, 0.11f, 1.f);
-    private final Color colorLightBlue = Color.getHSBColor(0.5f, 0.12f, 1.f);
-    private final Color colorViz = Color.getHSBColor(0.33f, 0.058f, 1.f);
+    private final JButton nextStep = new JButton("Next step >");
+    private final JButton nextRound = new JButton("Next round >>");
+    private final JButton prevRound = new JButton("<< Previous round");
+    private final Color colorLightRed = Retro.PAPER;
+    private final Color colorLightBlue = Retro.RESULT;
+    private final Color colorViz = Retro.WORK;
 
 
     private final JLabel stageFeistel = new JLabel("Key expansion round 1", SwingConstants.CENTER);
 
     public VisualizationExpandKey(Component owner, State state, byte[] result, String key, byte[] algorithmKey) {
-        super((Frame) SwingUtilities.getWindowAncestor(owner), "Key Expansion Visualization - Kuznyechik Cipher", false);
-        Font font = new Font("Arial", Font.BOLD, fontSize);
+        super(owner, "Key Expansion Visualization - Kuznyechik Cipher");
+        Font font = Retro.font(Font.BOLD, fontSize);
         stateList = createStateList(state);
         prevRound.setEnabled(false);
-        nextStep.setForeground(Color.BLUE);
-        nextRound.setForeground(Color.RED);
-        prevRound.setForeground(Color.RED);
+        nextStep.setForeground(Retro.NAVY);
+        nextRound.setForeground(Retro.MAROON);
+        prevRound.setForeground(Retro.MAROON);
 
         System.out.println("KEY[] MAIN:" + Arrays.toString(algorithmKey));
         System.out.println("KEY[] MAIN:" + Arrays.toString(Conversions.hex(key)));
@@ -185,7 +188,7 @@ public class VisualizationExpandKey extends JDialog {
         tree.setExpandsSelectedPaths(true);
 
         stageFeistel.setFont(font);
-        stageFeistel.setForeground(Color.BLUE);
+        stageFeistel.setForeground(Retro.NAVY);
 
         nextStep.addActionListener(e -> setCurrentIdNextStep(currentId + 1, key));
 //        prevStep.addActionListener(e -> setCurrentIdPrevStep(currentId - 1, key));
@@ -312,7 +315,7 @@ public class VisualizationExpandKey extends JDialog {
 
     private void visualizeSwapKeyPartOne() {
         // Animation of the first subblock moving through the round
-        Font font = new Font("Arial", Font.BOLD, fontSize);
+        Font font = Retro.font(Font.BOLD, fontSize);
         textPaneViz21.setFont(font);
         textPaneViz13.setFont(font);
         textPaneViz14.setFont(font);
@@ -326,8 +329,8 @@ public class VisualizationExpandKey extends JDialog {
             @Override
             protected Void doInBackground() throws Exception {
                 int ms = 1000;
-                Style styleRed = getStyleText(textPaneXORResult, Color.RED);
-                Style styleBlue = getStyleText(textPaneXORResult, Color.BLUE);
+                Style styleRed = getStyleText(textPaneXORResult, Retro.MAROON);
+                Style styleBlue = getStyleText(textPaneXORResult, Retro.NAVY);
                 Style styleBlack = getStyleText(textPaneXORResult, Color.BLACK);
 
                 nextStep.setEnabled(false);
@@ -385,7 +388,7 @@ public class VisualizationExpandKey extends JDialog {
     }
 
     private void visualizeSwapKeyPartTwo(String dataXOR) {
-        Font font = new Font("Arial", Font.BOLD, fontSize);
+        Font font = Retro.font(Font.BOLD, fontSize);
         textPaneXORResult.setFont(font);
         textPaneViz25.setFont(font);
         textPaneIterKeyL.setFont(font);
@@ -394,8 +397,8 @@ public class VisualizationExpandKey extends JDialog {
             @Override
             protected Void doInBackground() throws Exception {
                 int ms = 700;
-                Style styleBlue = getStyleText(textPaneXORResult, Color.BLUE);
-                Style styleRed = getStyleText(textPaneXORResult, Color.RED);
+                Style styleBlue = getStyleText(textPaneXORResult, Retro.NAVY);
+                Style styleRed = getStyleText(textPaneXORResult, Retro.MAROON);
                 Style styleBlack = getStyleText(textPaneXORResult, Color.BLACK);
                 nextStep.setEnabled(false);
 
@@ -458,9 +461,9 @@ public class VisualizationExpandKey extends JDialog {
         textPaneAfterL.setText(null);
         textPaneAfterR.setText(null);
 //        stage.setText("Round #"+(roundIdx+1));
-        Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+        Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
         Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
-        Style styleBlue = getStyleText(textPaneIterKeyR, Color.BLUE);
+        Style styleBlue = getStyleText(textPaneIterKeyR, Retro.NAVY);
         insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
         insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
         insertColorText(textPaneBeforeL, styleRed, "Round key 1\n");
@@ -567,7 +570,7 @@ public class VisualizationExpandKey extends JDialog {
 
     private void setCurrentIdNextStep(int id, String key) {
         SwingUtilities.invokeLater(() -> {
-            Style styleRed_ = getStyleText(textPaneXORConstant, Color.RED);
+            Style styleRed_ = getStyleText(textPaneXORConstant, Retro.MAROON);
             State current = stateList.get(id);
             prevRound.setEnabled(id != 1);
             System.out.println("subblock id: " + id);
@@ -597,7 +600,7 @@ public class VisualizationExpandKey extends JDialog {
 //                System.out.println("DEBUG for Round: " + id);
 //                System.out.println("DEBUG roundIDX: " + roundIdx);
 //                textPaneConstant.setText(null);
-//                Style styleBlue = getStyleText(textPaneConstant, Color.BLUE);
+//                Style styleBlue = getStyleText(textPaneConstant, Retro.NAVY);
 //                Style styleBlack = getStyleText(textPaneConstant, Color.BLACK);
 //                insertColorText(textPaneConstant, styleBlue, "Round constant:\n\n");
 //                insertColorText(textPaneConstant, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -628,7 +631,7 @@ public class VisualizationExpandKey extends JDialog {
 //                textPaneBeforeR.setText(null);
 //                textPaneAfterL.setText(null);
 //                textPaneAfterR.setText(null);
-//                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
 //                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
@@ -654,14 +657,14 @@ public class VisualizationExpandKey extends JDialog {
 
                 textPaneBeforeL.setText(null);
                 textPaneBeforeR.setText(null);
-                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
                 Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
                 insertColorText(textPaneBeforeL, styleRed, "Round key " + keyIdx + "\n");
                 insertColorText(textPaneBeforeL, styleBlack, roundKey2);
                 insertColorText(textPaneBeforeR, styleRed, "Round key " + (keyIdx + 1) + "\n");
                 insertColorText(textPaneBeforeR, styleBlack, roundKey1);
 
-                Style styleBlue = getStyleText(textPaneXORConstant, Color.BLUE);
+                Style styleBlue = getStyleText(textPaneXORConstant, Retro.NAVY);
 //                Style styleBlack = getStyleText(textPaneXORConstant, Color.BLACK);
 
                 insertColorText(textPaneXORConstant, styleBlue, "Transformation: 'XOR operation'\n");
@@ -690,7 +693,7 @@ public class VisualizationExpandKey extends JDialog {
             } else if (current.getName().equals("Substitute bytes " + sIdx)) {
 //                System.out.println("DEBUG id: " + id);
                 textPaneS.setText(null);
-                Style styleBlue = getStyleText(textPaneS, Color.BLUE);
+                Style styleBlue = getStyleText(textPaneS, Retro.NAVY);
                 Style styleBlack = getStyleText(textPaneXORConstant, Color.BLACK);
                 insertColorText(textPaneS, styleBlue, "Transformation: 'S-box substitution'\n");
                 insertColorText(textPaneS, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -712,7 +715,7 @@ public class VisualizationExpandKey extends JDialog {
 //                System.out.println("DEBUG id: " + id);
                 textPaneL.setText(null);
 //                textPaneRotate.setText(null);
-                Style styleBlue = getStyleText(textPaneL, Color.BLUE);
+                Style styleBlue = getStyleText(textPaneL, Retro.NAVY);
                 Style styleBlack = getStyleText(textPaneL, Color.BLACK);
                 insertColorText(textPaneL, styleBlue, "Transformation: 'Shift register L'\n");
                 insertColorText(textPaneL, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -735,7 +738,7 @@ public class VisualizationExpandKey extends JDialog {
             } else if (current.getName().equals("XOR key 1 with result " + xorResultIdx)) {
 //                System.out.println("DEBUG id: " + id);
                 textPaneXORResult.setText(null);
-                Style styleBlue = getStyleText(textPaneXORResult, Color.BLUE);
+                Style styleBlue = getStyleText(textPaneXORResult, Retro.NAVY);
                 Style styleBlack = getStyleText(textPaneXORResult, Color.BLACK);
 //                insertColorText(textPaneXORResult, styleBlue, "Transformation: XOR operation\n\n");
 //                insertColorText(textPaneXORResult, styleBlack, String.valueOf(Conversions.hex(current.getAfter())).substring(48, 95));
@@ -798,7 +801,7 @@ public class VisualizationExpandKey extends JDialog {
 //                prevStep.setEnabled(true);
 //                textPaneSwap.setText(null);
 //
-//                Style styleBlue = getStyleText(textPaneSwap, Color.BLUE);
+//                Style styleBlue = getStyleText(textPaneSwap, Retro.NAVY);
 //                Style styleBlack = getStyleText(textPaneSwap, Color.BLACK);
 //                insertColorText(textPaneSwap, styleBlue, "Transformation Swap:\n\n");
 //                insertColorText(textPaneSwap, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -819,7 +822,7 @@ public class VisualizationExpandKey extends JDialog {
                 textPaneBeforeR.setText(null);
                 textPaneAfterL.setText(null);
                 textPaneAfterR.setText(null);
-                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
                 Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
                 insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
                 insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
@@ -848,7 +851,7 @@ public class VisualizationExpandKey extends JDialog {
                 textPaneBeforeR.setText(null);
                 textPaneAfterL.setText(null);
                 textPaneAfterR.setText(null);
-                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
                 Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
                 insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
                 insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
@@ -869,8 +872,8 @@ public class VisualizationExpandKey extends JDialog {
                 nextStep.setEnabled(false);
                 textPaneAfterL.setText(null);
                 textPaneAfterR.setText(null);
-                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
-                Style styleBlue = getStyleText(textPaneRoundKey, Color.BLUE);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
+                Style styleBlue = getStyleText(textPaneRoundKey, Retro.NAVY);
                 Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
 //                insertColorText(textPaneAfterR, styleBlack, String.valueOf(Conversions.hex(current.getAfter())).substring(0, 47));
                 if (id == 196) {
@@ -910,7 +913,7 @@ public class VisualizationExpandKey extends JDialog {
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneConstant.setText(null);
 //
-//                Style styleBlue = getStyleText(textPaneConstant, Color.BLUE);
+//                Style styleBlue = getStyleText(textPaneConstant, Retro.NAVY);
 //                Style styleBlack = getStyleText(textPaneConstant, Color.BLACK);
 //                insertColorText(textPaneConstant, styleBlue, "Result of the constant computation\n\n");
 //                insertColorText(textPaneConstant, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -925,7 +928,7 @@ public class VisualizationExpandKey extends JDialog {
 ////                textPaneBeforeR.setText(null);
 ////                textPaneAfterL.setText(null);
 ////                textPaneAfterR.setText(null);
-////                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+////                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
 ////                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
 ////                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 ////                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
@@ -942,7 +945,7 @@ public class VisualizationExpandKey extends JDialog {
 //            else if (current.getName().equals("XOR key 1 with constant "+(xorConstantIdx-2))) {
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneXORConstant.setText(null);
-//                Style styleBlue = getStyleText(textPaneXORConstant, Color.BLUE);
+//                Style styleBlue = getStyleText(textPaneXORConstant, Retro.NAVY);
 //                Style styleBlack = getStyleText(textPaneXORConstant, Color.BLACK);
 //                insertColorText(textPaneXORConstant, styleBlue, "Result of X:\n\n");
 //                insertColorText(textPaneXORConstant, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -953,7 +956,7 @@ public class VisualizationExpandKey extends JDialog {
 //            else if (current.getName().equals("Substitute bytes "+ (sIdx-2))){
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneS.setText(null);
-//                Style styleBlue = getStyleText(textPaneS, Color.BLUE);
+//                Style styleBlue = getStyleText(textPaneS, Retro.NAVY);
 //                Style styleBlack = getStyleText(textPaneS, Color.BLACK);
 //                insertColorText(textPaneS, styleBlue, "Result of S:\n\n");
 //                insertColorText(textPaneS, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -964,7 +967,7 @@ public class VisualizationExpandKey extends JDialog {
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneL.setText(null);
 ////                textPaneRotate.setText(null);
-//                Style styleBlue = getStyleText(textPaneL, Color.BLUE);
+//                Style styleBlue = getStyleText(textPaneL, Retro.NAVY);
 //                Style styleBlack = getStyleText(textPaneL, Color.BLACK);
 //                insertColorText(textPaneL, styleBlue, "Result of L:\n\n");
 //                insertColorText(textPaneL, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -976,7 +979,7 @@ public class VisualizationExpandKey extends JDialog {
 //            else if (current.getName().equals("XOR key 1 with result "+(xorResultIdx-2))){
 //                System.out.println("DEBUG id: "+ id);
 //                textPaneXORResult.setText(null);
-//                Style styleBlue = getStyleText(textPaneXORResult, Color.BLUE);
+//                Style styleBlue = getStyleText(textPaneXORResult, Retro.NAVY);
 //                Style styleBlack = getStyleText(textPaneXORResult, Color.BLACK);
 //                insertColorText(textPaneXORResult, styleBlue, "Result of X:\n\n");
 //                insertColorText(textPaneXORResult, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -988,7 +991,7 @@ public class VisualizationExpandKey extends JDialog {
 ////                System.out.println("DEBUG id: "+ id);
 ////                textPaneSwap.setText(null);
 ////
-////                Style styleBlue = getStyleText(textPaneSwap, Color.BLUE);
+////                Style styleBlue = getStyleText(textPaneSwap, Retro.NAVY);
 ////                Style styleBlack = getStyleText(textPaneSwap, Color.BLACK);
 ////                insertColorText(textPaneSwap, styleBlue, "Result of Swap:\n\n");
 ////                insertColorText(textPaneSwap, styleBlack, String.valueOf(Conversions.hex(current.getAfter())));
@@ -1012,7 +1015,7 @@ public class VisualizationExpandKey extends JDialog {
 //                textPaneBeforeR.setText(null);
 //                textPaneAfterL.setText(null);
 //                textPaneAfterR.setText(null);
-//                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
 //                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
@@ -1039,7 +1042,7 @@ public class VisualizationExpandKey extends JDialog {
 //                textPaneBeforeR.setText(null);
 //                textPaneAfterL.setText(null);
 //                textPaneAfterR.setText(null);
-//                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
 //                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
@@ -1138,7 +1141,7 @@ public class VisualizationExpandKey extends JDialog {
                 roundKey1 = String.valueOf(Conversions.hex(current.getBefore())).substring(0, 47);
                 roundKey2 = String.valueOf(Conversions.hex(current.getBefore())).substring(48, 95);
 
-//                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
 //                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
@@ -1203,9 +1206,9 @@ public class VisualizationExpandKey extends JDialog {
 //                stage.setText("Round #"+(roundIdx+1));
                 stageFeistel.setText("Key expansion round " + (roundFeistelCounter));
                 nextRound.setEnabled(id < 148);
-                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
                 Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
-                Style styleBlue = getStyleText(textPaneRoundKey, Color.BLUE);
+                Style styleBlue = getStyleText(textPaneRoundKey, Retro.NAVY);
                 insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
                 insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
 //                insertColorText(textPaneBeforeL, styleRed, "Round key "+String.valueOf(keyIdx)+"\n\n");
@@ -1324,7 +1327,7 @@ public class VisualizationExpandKey extends JDialog {
 
             System.out.println("keyIdx: "+keyIdx);
 
-            Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+            Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
             Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
             insertColorText(textPaneRoundKey, styleRed, "Secret key:\n");
             insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));
@@ -1390,7 +1393,7 @@ public class VisualizationExpandKey extends JDialog {
 //                textPaneBeforeR.setText(null);
 //                textPaneAfterL.setText(null);
 //                textPaneAfterR.setText(null);
-//                Style styleRed = getStyleText(textPaneRoundKey, Color.RED);
+//                Style styleRed = getStyleText(textPaneRoundKey, Retro.MAROON);
 //                Style styleBlack = getStyleText(textPaneRoundKey, Color.BLACK);
 //                insertColorText(textPaneRoundKey, styleRed, "Secret key:\n\n");
 //                insertColorText(textPaneRoundKey, styleBlack, String.valueOf(key));

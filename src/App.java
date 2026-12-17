@@ -16,6 +16,7 @@ import java.util.Locale;
 public class App {
     public static void main(String[] args) {
         //Locale.setDefault(new Locale("ru", "RU"));
+        ui.Retro.install();
         CipherHolder[] ciphers = new CipherHolder[] {new CipherHolder(Kuznyechik.class), new CipherHolder(Magma.class)};
         MainWindow window = new MainWindow("LitoreR", ciphers);
         SwingUtilities.invokeLater(() -> window.display(800, 600));

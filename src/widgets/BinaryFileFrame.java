@@ -11,7 +11,6 @@ public class BinaryFileFrame extends FileFrame {
 
     public BinaryFileFrame(byte[] content, String name) {
         super(name, "binary");
-        this.iconable = false;
         this.isBinary = true;
         switchToBinary(content);
     }
@@ -54,7 +53,12 @@ public class BinaryFileFrame extends FileFrame {
     }
 
     @Override
+    public boolean canToggleView() {
+        return false;
+    }
+
+    @Override
     public BinaryFileFrame process(byte[] processed, String code) {
-        return new BinaryFileFrame(processed, name += "_" + code);
+        return unsaved(new BinaryFileFrame(processed, name + "_" + code));
     }
 }

@@ -31,10 +31,12 @@ public class TextFileFrame extends FileFrame {
     protected void switchToFormat(byte[] content) {
         resizable = true;
         super.switchToFormat(content);
+        container.removeAll();
         text = new JTextArea(Conversions.raw(content), 20, 25);
         text.setLineWrap(true);
         text.setWrapStyleWord(true);
         text.setEditable(isEditable());
+        track(text);
         container.add(text);
     }
 
@@ -47,7 +49,6 @@ public class TextFileFrame extends FileFrame {
                 "independently explore domestic cryptographic transformations.\n" +
                 "\n" +
                 "Version 0.2 is a preliminary release with functionality limited to tools for exploring the Russian encryption standards Magma, Kuznetchik and Streebog across all supported data file operation modes."), "ReadMe");
-        readme.setBackground(Color.RED);
         return readme;
     }
 
@@ -101,6 +102,6 @@ public class TextFileFrame extends FileFrame {
 
     @Override
     public TextFileFrame process(byte[] processed, String code) {
-        return new TextFileFrame(processed, name += "_" + code);
+        return unsaved(new TextFileFrame(processed, name + "_" + code));
     }
 }

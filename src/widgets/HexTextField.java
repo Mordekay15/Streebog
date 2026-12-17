@@ -1,5 +1,6 @@
 package widgets;
 
+import ui.Retro;
 import utils.Conversions;
 
 import javax.swing.*;
@@ -35,7 +36,15 @@ public class HexTextField extends JTextField implements DocumentListener {
         this.supportsStars = supportsStars;
         setBytesLength(maxLength);
         getDocument().addDocumentListener(this);
-        setFont(new Font(Font.MONOSPACED, Font.PLAIN, getFont().getSize()));
+        setFont(Retro.mono(13));
+    }
+
+    public int getBytesLength() {
+        return bytesLength;
+    }
+
+    public boolean supportsStars() {
+        return supportsStars;
     }
 
     public void setBytesLength(int bytes) {
@@ -60,7 +69,7 @@ public class HexTextField extends JTextField implements DocumentListener {
 
     @Override
     public void setCaretPosition(int position) {
-        super.setCaretPosition(Math.min(position, getColumns()));
+        super.setCaretPosition(Math.max(0, Math.min(position, getDocument().getLength())));
     }
 
     private boolean isHexDigit(char c) {
@@ -93,9 +102,12 @@ public class HexTextField extends JTextField implements DocumentListener {
             }
             while (filtered.size() < bytesLength) filtered.add("00");
 
-            setText(String.join(" ", filtered));
-            setCaretPosition(Math.min(caret, getColumns() - 1));
-            filtering = false;
+            try {
+                setText(String.join(" ", filtered));
+                setCaretPosition(caret);
+            } finally {
+                filtering = false;
+            }
         });
     }
 

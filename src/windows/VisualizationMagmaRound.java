@@ -3,6 +3,9 @@ package windows;
 import statement.State;
 import utils.Conversions;
 
+import ui.Retro;
+import ui.RetroWindow;
+
 import javax.swing.*;
 import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
@@ -20,7 +23,7 @@ import java.util.List;
 import static utils.OSInfo.*;
 import static utils.OSInfo.isUnix;
 
-public class VisualizationMagmaRound extends JDialog {
+public class VisualizationMagmaRound extends RetroWindow {
 
 //    private final JTree tree;
     private int currentId = 5;
@@ -43,9 +46,9 @@ public class VisualizationMagmaRound extends JDialog {
     private final int[] indexVisFeistel = new int[]{10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160};
     private final List<State> stateList;
 
-    private final JButton nextStep = new JButton(">");
-    private final JButton nextRound = new JButton(">>");
-    private final JButton previousRound = new JButton("<<");
+    private final JButton nextStep = new JButton("Next step >");
+    private final JButton nextRound = new JButton("Next round >>");
+    private final JButton previousRound = new JButton("<< Previous round");
     private final JLabel stage = new JLabel("Round #_", SwingConstants.CENTER);
 
 
@@ -87,12 +90,12 @@ public class VisualizationMagmaRound extends JDialog {
     private final JButton shiftHint = new JButton("Transformation: 'cyclic shift <<11'");
     private final JButton xorHint = new JButton("Transformation: 'XOR addition'");
 
-    private final Color colorViz_ij = Color.getHSBColor(0.068f, 0.06f, 1.f);
-    private final Color colorLightRed = Color.getHSBColor(0.016f, 0.11f, 1.f);
-    private final Color colorLightBlue = Color.getHSBColor(0.5f, 0.12f, 1.f);
+    private final Color colorViz_ij = Retro.WORK;
+    private final Color colorLightRed = Retro.PAPER;
+    private final Color colorLightBlue = Retro.RESULT;
 
     public VisualizationMagmaRound(Component owner, State state, byte[] result, String key, String block) {
-        super((Frame) SwingUtilities.getWindowAncestor(owner), "Round Transformation Visualization - Magma Cipher", false);
+        super(owner, "Round Transformation Visualization - Magma Cipher");
 
 //        tree = createStateTree(state, key);
 //        tree.setScrollsOnExpand(true);
@@ -123,7 +126,7 @@ public class VisualizationMagmaRound extends JDialog {
         fieldXOR.setEditable(false);
 
 
-        stage.setForeground(Color.RED);
+        stage.setForeground(Retro.MAROON);
 
         fieldAddRoundKey.setBackground(colorLightBlue);
         fieldTransform.setBackground(colorLightBlue);
@@ -162,23 +165,23 @@ public class VisualizationMagmaRound extends JDialog {
 //        System.out.println("brightness: "+brightness);
 
 
-//         .setBackground(Color.getHSBColor(0.016f, 0.11f, 1.f)); // reddish
-//         .setBackground(Color.getHSBColor(0.5f, 0.12f, 1.f)); // bluish
+//         .setBackground(Retro.PAPER); // reddish
+//         .setBackground(Retro.RESULT); // bluish
 
 
 
-        Font font = new Font("Arial", Font.BOLD, fontSize);
+        Font font = Retro.font(Font.BOLD, fontSize);
         addRoundKeyHint.setFont(font);
-        addRoundKeyHint.setForeground(Color.BLUE);
+        addRoundKeyHint.setForeground(Retro.NAVY);
 
         tableHint.setFont(font);
-        tableHint.setForeground(Color.BLUE);
+        tableHint.setForeground(Retro.NAVY);
 
         shiftHint.setFont(font);
-        shiftHint.setForeground(Color.BLUE);
+        shiftHint.setForeground(Retro.NAVY);
 
         xorHint.setFont(font);
-        xorHint.setForeground(Color.BLUE);
+        xorHint.setForeground(Retro.NAVY);
 
         nextRound.setFont(font);
         previousRound.setFont(font);
@@ -189,22 +192,22 @@ public class VisualizationMagmaRound extends JDialog {
 
         stateList = createStateList(state);
         System.out.println(stateList);
-        nextRound.setForeground(Color.RED);
-        previousRound.setForeground(Color.RED);
+        nextRound.setForeground(Retro.MAROON);
+        previousRound.setForeground(Retro.MAROON);
 
-        nextStep.setForeground(Color.BLUE);
+        nextStep.setForeground(Retro.NAVY);
 
 
         State currentStart = stateList.get(2);
         fieldAddRoundKey.setText(null);
 
-        Style styleBlueARK = getStyleText(fieldAddRoundKey, Color.BLUE);
+        Style styleBlueARK = getStyleText(fieldAddRoundKey, Retro.NAVY);
         insertColorText(fieldAddRoundKey, styleBlueARK, "Result:");
         insertColorText(fieldAddRoundKey, styleBlueARK, " " + Conversions.hex(currentStart.getAfter()));
 
         currentStart = stateList.get(3);
         fieldTransform.setText(null);
-        Style styleBlueT = getStyleText(fieldTransform, Color.BLUE);
+        Style styleBlueT = getStyleText(fieldTransform, Retro.NAVY);
         insertColorText(fieldTransform, styleBlueT, "Result:");
         insertColorText(fieldTransform, styleBlueT, " " + Conversions.hex(currentStart.getAfter()));
 
@@ -214,46 +217,46 @@ public class VisualizationMagmaRound extends JDialog {
         // TODO: workaround for <<11 :(
         int word = Conversions.word(currentStart.getBefore());
         byte[] ee = Conversions.word(((word << 11) & 0xFFFFF800) | ((word >> 21) & 0x7FF));
-        Style styleBlueSL = getStyleText(fieldShiftLeft, Color.BLUE);
+        Style styleBlueSL = getStyleText(fieldShiftLeft, Retro.NAVY);
         insertColorText(fieldShiftLeft, styleBlueSL, "Result:");
         insertColorText(fieldShiftLeft, styleBlueSL, " " + Conversions.hex(ee));
 
         currentStart = stateList.get(5);
         fieldXOR.setText(null);
 
-        Style styleBlueXOR = getStyleText(fieldXOR, Color.RED);
+        Style styleBlueXOR = getStyleText(fieldXOR, Retro.MAROON);
         insertColorText(fieldXOR, styleBlueXOR, "Result:");
         insertColorText(fieldXOR, styleBlueXOR, " " + Conversions.hex(currentStart.getAfter()));
 
         stage.setText("Round #1");
         stage.setFont(font);
-        stage.setForeground(Color.RED);
+        stage.setForeground(Retro.MAROON);
 
         currentStart = stateList.get(1);
         firstStep = false;
         fieldRoundBeforeL.setText(null);
-        Style styleRedBL = getStyleText(fieldRoundBeforeL, Color.RED);
+        Style styleRedBL = getStyleText(fieldRoundBeforeL, Retro.MAROON);
         insertColorText(fieldRoundBeforeL, styleRedBL, "Subblock L:");
         insertColorText(fieldRoundBeforeL, styleRedBL, " " + String.valueOf(Conversions.hex(currentStart.getBefore())).substring(0, 11));
 
         fieldRoundBeforeR.setText(null);
-        Style styleRedBR = getStyleText(fieldRoundBeforeR, Color.RED);
+        Style styleRedBR = getStyleText(fieldRoundBeforeR, Retro.MAROON);
 
         insertColorText(fieldRoundBeforeR, styleRedBR, "Subblock R:");
         insertColorText(fieldRoundBeforeR, styleRedBR, " " + String.valueOf(Conversions.hex(currentStart.getBefore())).substring(12, 23));
 
         fieldRoundAfterL.setText(null);
-        Style styleRedAL = getStyleText(fieldRoundAfterL, Color.RED);
+        Style styleRedAL = getStyleText(fieldRoundAfterL, Retro.MAROON);
         insertColorText(fieldRoundAfterL, styleRedAL, "Subblock L':");
         insertColorText(fieldRoundAfterL, styleRedAL, " " + String.valueOf(Conversions.hex(currentStart.getAfter())).substring(0, 11));
 
         fieldRoundAfterR.setText(null);
-        Style styleRedAR = getStyleText(fieldRoundAfterR, Color.RED);
+        Style styleRedAR = getStyleText(fieldRoundAfterR, Retro.MAROON);
         insertColorText(fieldRoundAfterR, styleRedAR, "Subblock R':");
         insertColorText(fieldRoundAfterR, styleRedAR, " " + String.valueOf(Conversions.hex(currentStart.getAfter())).substring(12, 23));
 
         fieldRoundKey.setText(null);
-        Style styleRedRK = getStyleText(fieldRoundKey, Color.RED);
+        Style styleRedRK = getStyleText(fieldRoundKey, Retro.MAROON);
         insertColorText(fieldRoundKey, styleRedRK, "Round key:");
         insertColorText(fieldRoundKey, styleRedRK, " " + String.valueOf(Conversions.hex(currentStart.getAdditional())));
         nextStep.addActionListener(e -> setCurrentIdNextStep(currentId + 1));
@@ -546,40 +549,40 @@ public class VisualizationMagmaRound extends JDialog {
     }
 
     private void visualizeFeistel(int id, String textXOR) {
-        Font font = new Font("Arial", Font.BOLD, fontSize);
+        Font font = Retro.font(Font.BOLD, fontSize);
         fieldViz21.setFont(font);
-        fieldViz21.setForeground(Color.BLUE);
+        fieldViz21.setForeground(Retro.NAVY);
         fieldViz12.setFont(font);
-        fieldViz12.setForeground(Color.BLUE);
+        fieldViz12.setForeground(Retro.NAVY);
         fieldViz13.setFont(font);
-        fieldViz13.setForeground(Color.BLUE);
+        fieldViz13.setForeground(Retro.NAVY);
         fieldViz14.setFont(font);
-        fieldViz14.setForeground(Color.BLUE);
+        fieldViz14.setForeground(Retro.NAVY);
         fieldViz15.setFont(font);
-        fieldViz15.setForeground(Color.BLUE);
+        fieldViz15.setForeground(Retro.NAVY);
         fieldViz16.setFont(font);
-        fieldViz16.setForeground(Color.BLUE);
+        fieldViz16.setForeground(Retro.NAVY);
         fieldViz17.setFont(font);
-        fieldViz17.setForeground(Color.BLUE);
+        fieldViz17.setForeground(Retro.NAVY);
         fieldViz11.setFont(font);
-        fieldViz11.setForeground(Color.BLUE);
+        fieldViz11.setForeground(Retro.NAVY);
         fieldViz22.setFont(font);
-        fieldViz22.setForeground(Color.BLUE);
+        fieldViz22.setForeground(Retro.NAVY);
         fieldViz23.setFont(font);
-        fieldViz23.setForeground(Color.BLUE);
+        fieldViz23.setForeground(Retro.NAVY);
         fieldViz24.setFont(font);
-        fieldViz24.setForeground(Color.BLUE);
+        fieldViz24.setForeground(Retro.NAVY);
         fieldViz25.setFont(font);
-        fieldViz25.setForeground(Color.BLUE);
+        fieldViz25.setForeground(Retro.NAVY);
         fieldViz26.setFont(font);
-        fieldViz26.setForeground(Color.BLUE);
+        fieldViz26.setForeground(Retro.NAVY);
         fieldViz27.setFont(font);
-        fieldViz27.setForeground(Color.BLUE);
+        fieldViz27.setForeground(Retro.NAVY);
         SwingWorker<Void, String> worker = new SwingWorker<>() {
             @Override
             protected Void doInBackground() throws Exception {
                 int ms = 1000;
-                Style styleBlueXOR = getStyleText(fieldXOR, Color.BLUE);
+                Style styleBlueXOR = getStyleText(fieldXOR, Retro.NAVY);
 
                 fieldRoundAfterL.setText(null);
                 fieldRoundAfterR.setText(null);
@@ -610,7 +613,7 @@ public class VisualizationMagmaRound extends JDialog {
 
 
 //                fieldViz16.setFont(font);
-//                fieldViz16.setForeground(Color.BLUE);
+//                fieldViz16.setForeground(Retro.NAVY);
                 fieldViz16.setText(roundKey2);
                 fieldViz15.setText(null);
                 sleep(ms);
@@ -620,7 +623,7 @@ public class VisualizationMagmaRound extends JDialog {
                 sleep(ms);
 
                 fieldViz17.setText(null);
-                Style styleRedAL = getStyleText(fieldRoundAfterL, Color.RED);
+                Style styleRedAL = getStyleText(fieldRoundAfterL, Retro.MAROON);
                 insertColorText(fieldRoundAfterL, styleRedAL, "Subblock L':");
                 insertColorText(fieldRoundAfterL, styleRedAL, " " + roundKey2);
 
@@ -691,42 +694,42 @@ public class VisualizationMagmaRound extends JDialog {
 
 
     private void visualizeFeistelPartTwo(int id, String textXOR) {
-        Font font = new Font("Arial", Font.BOLD, fontSize);
+        Font font = Retro.font(Font.BOLD, fontSize);
         fieldViz21.setFont(font);
-        fieldViz21.setForeground(Color.BLUE);
+        fieldViz21.setForeground(Retro.NAVY);
         fieldViz12.setFont(font);
-        fieldViz12.setForeground(Color.BLUE);
+        fieldViz12.setForeground(Retro.NAVY);
         fieldViz13.setFont(font);
-        fieldViz13.setForeground(Color.BLUE);
+        fieldViz13.setForeground(Retro.NAVY);
         fieldViz14.setFont(font);
-        fieldViz14.setForeground(Color.BLUE);
+        fieldViz14.setForeground(Retro.NAVY);
         fieldViz15.setFont(font);
-        fieldViz15.setForeground(Color.BLUE);
+        fieldViz15.setForeground(Retro.NAVY);
         fieldViz16.setFont(font);
-        fieldViz16.setForeground(Color.BLUE);
+        fieldViz16.setForeground(Retro.NAVY);
         fieldViz17.setFont(font);
-        fieldViz17.setForeground(Color.BLUE);
+        fieldViz17.setForeground(Retro.NAVY);
         fieldViz11.setFont(font);
-        fieldViz11.setForeground(Color.BLUE);
+        fieldViz11.setForeground(Retro.NAVY);
         fieldViz22.setFont(font);
-        fieldViz22.setForeground(Color.BLUE);
+        fieldViz22.setForeground(Retro.NAVY);
         fieldViz23.setFont(font);
-        fieldViz23.setForeground(Color.BLUE);
+        fieldViz23.setForeground(Retro.NAVY);
         fieldViz24.setFont(font);
-        fieldViz24.setForeground(Color.BLUE);
+        fieldViz24.setForeground(Retro.NAVY);
         fieldViz25.setFont(font);
-        fieldViz25.setForeground(Color.BLUE);
+        fieldViz25.setForeground(Retro.NAVY);
         fieldViz26.setFont(font);
-        fieldViz26.setForeground(Color.BLUE);
+        fieldViz26.setForeground(Retro.NAVY);
         fieldViz27.setFont(font);
-        fieldViz27.setForeground(Color.BLUE);
+        fieldViz27.setForeground(Retro.NAVY);
         SwingWorker<Void, String> worker = new SwingWorker<>() {
             @Override
             protected Void doInBackground() throws Exception {
                 int ms = 1000;
-                Style styleBlueXOR = getStyleText(fieldXOR, Color.BLUE);
+                Style styleBlueXOR = getStyleText(fieldXOR, Retro.NAVY);
 
-                Style styleRedAL = getStyleText(fieldRoundAfterL, Color.RED);
+                Style styleRedAL = getStyleText(fieldRoundAfterL, Retro.MAROON);
 
 
                 // -----------------
@@ -794,21 +797,21 @@ public class VisualizationMagmaRound extends JDialog {
 //////                                    "\n\n---Key---: " + String.valueOf(Conversions.hex(current.getAdditional())) +
 ////                                    "(Step back) Result: " + String.valueOf(Conversions.hex(current.getAfter()))
 ////                    );
-//                    Style styleRedARK= getStyleText(fieldAddRoundKey, Color.RED);
+//                    Style styleRedARK= getStyleText(fieldAddRoundKey, Retro.MAROON);
 //                    Style styleBlackARK = getStyleText(fieldAddRoundKey, Color.BLACK);
 //                    insertColorText(fieldAddRoundKey, styleBlackARK, "Result:");
 //                    insertColorText(fieldAddRoundKey, styleRedARK, " "+String.valueOf(Conversions.hex(current.getAfter())));
 //                    break;
 //                case "Transform":
 //                    fieldTransform.setText(null);
-//                    Style styleRedT = getStyleText(fieldTransform, Color.RED);
+//                    Style styleRedT = getStyleText(fieldTransform, Retro.MAROON);
 //                    Style styleBlackT = getStyleText(fieldTransform, Color.BLACK);
 //                    insertColorText(fieldTransform, styleBlackT, "Result:");
 //                    insertColorText(fieldTransform, styleRedT, " "+String.valueOf(Conversions.hex(current.getAfter())));
 //                    break;
 //                case "Shift left":
 //                    fieldShiftLeft.setText(null);
-//                    Style styleRedSL = getStyleText(fieldShiftLeft, Color.RED);
+//                    Style styleRedSL = getStyleText(fieldShiftLeft, Retro.MAROON);
 //                    Style styleBlackSL = getStyleText(fieldShiftLeft, Color.BLACK);
 //                    insertColorText(fieldShiftLeft, styleBlackSL, "Result:");
 //                    insertColorText(fieldShiftLeft, styleRedSL, " "+String.valueOf(Conversions.hex(current.getAfter())));
@@ -816,7 +819,7 @@ public class VisualizationMagmaRound extends JDialog {
 //                case "XOR with round key":
 //                    fieldXOR.setText(null);
 //                    Style styleBlackXOR = getStyleText(fieldXOR, Color.BLACK);
-//                    Style styleRedXOR = getStyleText(fieldXOR, Color.RED);
+//                    Style styleRedXOR = getStyleText(fieldXOR, Retro.MAROON);
 //                    insertColorText(fieldXOR, styleBlackXOR, "Result:");
 //                    insertColorText(fieldXOR, styleRedXOR, " "+String.valueOf(Conversions.hex(current.getAfter())));
 //                    break;
@@ -829,30 +832,30 @@ public class VisualizationMagmaRound extends JDialog {
 //
 //                fieldRoundKey.setText(null);
 //                Style styleBlackRK = getStyleText(fieldRoundKey, Color.BLACK);
-//                Style styleBlueRK = getStyleText(fieldRoundKey, Color.BLUE);
+//                Style styleBlueRK = getStyleText(fieldRoundKey, Retro.NAVY);
 //                insertColorText(fieldRoundKey, styleBlackRK, "Round key:");
 //                insertColorText(fieldRoundKey, styleBlueRK, " "+String.valueOf(Conversions.hex(current.getAdditional())));
 //
 //                fieldRoundBeforeL.setText(null);
-//                Style styleRedBL = getStyleText(fieldRoundBeforeL, Color.RED);
+//                Style styleRedBL = getStyleText(fieldRoundBeforeL, Retro.MAROON);
 //                Style styleBlackBL = getStyleText(fieldRoundBeforeL, Color.BLACK);
 //                insertColorText(fieldRoundBeforeL, styleBlackBL, "Subblock L:");
 //                insertColorText(fieldRoundBeforeL, styleRedBL, " "+String.valueOf(Conversions.hex(current.getBefore())).substring(0,11));
 //                fieldRoundBeforeR.setText(null);
 //                Style styleBlackBR = getStyleText(fieldRoundBeforeR, Color.BLACK);
-//                Style styleRedBR = getStyleText(fieldRoundBeforeR, Color.RED);
+//                Style styleRedBR = getStyleText(fieldRoundBeforeR, Retro.MAROON);
 //
 //                insertColorText(fieldRoundBeforeR, styleBlackBR, "Subblock R:");
 //                insertColorText(fieldRoundBeforeR, styleRedBR, " "+String.valueOf(Conversions.hex(current.getBefore())).substring(12,23));
 //
 //                fieldRoundAfterL.setText(null);
-//                Style styleGreenAL = getStyleText(fieldRoundAfterL, Color.GREEN);
+//                Style styleGreenAL = getStyleText(fieldRoundAfterL, Retro.GREEN);
 //                Style styleBlackAL = getStyleText(fieldRoundAfterL, Color.BLACK);
 //                insertColorText(fieldRoundAfterL, styleBlackAL, "Subblock L':");
 //                insertColorText(fieldRoundAfterL, styleGreenAL, " "+String.valueOf(Conversions.hex(current.getBefore())).substring(12,23));
 //
 //                fieldRoundAfterR.setText(null);
-//                Style styleGreenAR = getStyleText(fieldRoundAfterR, Color.GREEN);
+//                Style styleGreenAR = getStyleText(fieldRoundAfterR, Retro.GREEN);
 //                Style styleBlackAR = getStyleText(fieldRoundAfterR, Color.BLACK);
 //                insertColorText(fieldRoundAfterR, styleBlackAR, "Subblock R':");
 //                insertColorText(fieldRoundAfterR, styleGreenAR, " "+String.valueOf(Conversions.hex(current.getAfter())).substring(12,23));
@@ -886,7 +889,7 @@ public class VisualizationMagmaRound extends JDialog {
             switch (current.getName()) {
                 case "Add round key":
                     fieldAddRoundKey.setText(null);
-                    Style styleBlueARK = getStyleText(fieldAddRoundKey, Color.BLUE);
+                    Style styleBlueARK = getStyleText(fieldAddRoundKey, Retro.NAVY);
                     insertColorText(fieldAddRoundKey, styleBlueARK, "Result:");
                     insertColorText(fieldAddRoundKey, styleBlueARK, " " + Conversions.hex(current.getAfter()));
                     textAddRoundKey = String.valueOf(Conversions.hex(current.getAfter()));
@@ -894,7 +897,7 @@ public class VisualizationMagmaRound extends JDialog {
                     break;
                 case "Transform":
                     fieldTransform.setText(null);
-                    Style styleBlueT = getStyleText(fieldTransform, Color.BLUE);
+                    Style styleBlueT = getStyleText(fieldTransform, Retro.NAVY);
                     insertColorText(fieldTransform, styleBlueT, "Result:");
                     insertColorText(fieldTransform, styleBlueT, " " + Conversions.hex(current.getAfter()));
                     textTransform = String.valueOf(Conversions.hex(current.getAfter()));
@@ -905,7 +908,7 @@ public class VisualizationMagmaRound extends JDialog {
                         int word = Conversions.word(current.getBefore());
                         byte[] e = Conversions.word(((word << 11) & 0xFFFFF800) | ((word >> 21) & 0x7FF));
                         fieldShiftLeft.setText(null);
-                        Style styleBlueSL = getStyleText(fieldShiftLeft, Color.BLUE);
+                        Style styleBlueSL = getStyleText(fieldShiftLeft, Retro.NAVY);
                         insertColorText(fieldShiftLeft, styleBlueSL, "Result:");
                         insertColorText(fieldShiftLeft, styleBlueSL, " " + Conversions.hex(e));
                         textShiftLeft = String.valueOf(Conversions.hex(e));
@@ -918,7 +921,7 @@ public class VisualizationMagmaRound extends JDialog {
                         fieldShiftLeft.setText(null);
                         int word = Conversions.word(current.getBefore());
                         byte[] e = Conversions.word(((word << 11) & 0xFFFFF800) | ((word >> 21) & 0x7FF));
-                        Style styleBlueSL = getStyleText(fieldShiftLeft, Color.BLUE);
+                        Style styleBlueSL = getStyleText(fieldShiftLeft, Retro.NAVY);
                         insertColorText(fieldShiftLeft, styleBlueSL, "Result:");
                         insertColorText(fieldShiftLeft, styleBlueSL, " " + Conversions.hex(e));
                         textShiftLeft = String.valueOf(Conversions.hex(current.getAfter()));
@@ -932,7 +935,7 @@ public class VisualizationMagmaRound extends JDialog {
                         System.out.println("\n\nDEBUG <<11 (now): " + Conversions.hex(e));
                         System.out.println("DEBUG <<11 (after): " + Conversions.hex(current.getAfter()));
                         fieldShiftLeft.setText(null);
-                        Style styleBlueSL = getStyleText(fieldShiftLeft, Color.BLUE);
+                        Style styleBlueSL = getStyleText(fieldShiftLeft, Retro.NAVY);
                         insertColorText(fieldShiftLeft, styleBlueSL, "Result:");
                         insertColorText(fieldShiftLeft, styleBlueSL, " " + Conversions.hex(e));
                         textShiftLeft = String.valueOf(Conversions.hex(current.getAfter()));
@@ -942,7 +945,7 @@ public class VisualizationMagmaRound extends JDialog {
                     System.out.println("debug id subblock: " + id);
                     textXOR = String.valueOf(Conversions.hex(current.getAfter()));
                     fieldXOR.setText(null);
-                    Style styleBlueXOR = getStyleText(fieldXOR, Color.BLUE);
+                    Style styleBlueXOR = getStyleText(fieldXOR, Retro.NAVY);
                     if (checkDoubleClick && roundCounter != 1) {
                         visualizeFeistelPartTwo(id, textXOR);
                         checkDoubleClick = false;
@@ -964,11 +967,11 @@ public class VisualizationMagmaRound extends JDialog {
                             fieldRoundAfterL.setText(null);
                             fieldRoundAfterL.setText(null);
 
-                            Style styleRedAL = getStyleText(fieldRoundAfterL, Color.RED);
+                            Style styleRedAL = getStyleText(fieldRoundAfterL, Retro.MAROON);
                             insertColorText(fieldRoundAfterL, styleRedAL, "Subblock L':");
                             insertColorText(fieldRoundAfterL, styleRedAL, " " + valueRoundAfterL);
 
-                            Style styleRedAR = getStyleText(fieldRoundAfterR, Color.RED);
+                            Style styleRedAR = getStyleText(fieldRoundAfterR, Retro.MAROON);
                             insertColorText(fieldRoundAfterR, styleRedAR, "Subblock R':");
                             insertColorText(fieldRoundAfterR, styleRedAR, " " + valueRoundAfterR);
                         }
@@ -982,7 +985,7 @@ public class VisualizationMagmaRound extends JDialog {
                 roundCounter++;
 //                System.out.println("DEBUG id to ARR: " + id);
                 fieldRoundKey.setText(null);
-                Style styleRedRK = getStyleText(fieldRoundKey, Color.RED);
+                Style styleRedRK = getStyleText(fieldRoundKey, Retro.MAROON);
                 insertColorText(fieldRoundKey, styleRedRK, "Round key:");
                 insertColorText(fieldRoundKey, styleRedRK, " " + String.valueOf(Conversions.hex(current.getAdditional())));
                 fieldRoundBeforeL.setText(null);
@@ -992,22 +995,22 @@ public class VisualizationMagmaRound extends JDialog {
                 valueRoundBeforeR = String.valueOf(Conversions.hex(current.getBefore())).substring(12, 23);
                 valueRoundAfterL = String.valueOf(Conversions.hex(current.getAfter())).substring(0, 11);
                 valueRoundAfterR = String.valueOf(Conversions.hex(current.getAfter())).substring(12, 23);
-                Style styleRedBL = getStyleText(fieldRoundBeforeL, Color.RED);
+                Style styleRedBL = getStyleText(fieldRoundBeforeL, Retro.MAROON);
                 insertColorText(fieldRoundBeforeL, styleRedBL, "Subblock L:");
                 insertColorText(fieldRoundBeforeL, styleRedBL, " " + String.valueOf(Conversions.hex(current.getBefore())).substring(0, 11));
                 fieldRoundBeforeR.setText(null);
 
-                Style styleRedBR = getStyleText(fieldRoundBeforeR, Color.RED);
+                Style styleRedBR = getStyleText(fieldRoundBeforeR, Retro.MAROON);
                 insertColorText(fieldRoundBeforeR, styleRedBR, "Subblock R:");
                 insertColorText(fieldRoundBeforeR, styleRedBR, " " + String.valueOf(Conversions.hex(current.getBefore())).substring(12, 23));
 //                fieldRoundAfterL.setText(null);
 //
-//                Style styleRedAL = getStyleText(fieldRoundAfterL, Color.RED);
+//                Style styleRedAL = getStyleText(fieldRoundAfterL, Retro.MAROON);
 //                insertColorText(fieldRoundAfterL, styleRedAL, "Subblock L':");
 //                insertColorText(fieldRoundAfterL, styleRedAL, " " + String.valueOf(Conversions.hex(current.getAfter())).substring(0, 11));
 //                fieldRoundAfterR.setText(null);
 //
-//                Style styleRedAR = getStyleText(fieldRoundAfterR, Color.RED);
+//                Style styleRedAR = getStyleText(fieldRoundAfterR, Retro.MAROON);
 //                insertColorText(fieldRoundAfterR, styleRedAR, "Subblock R':");
 //                insertColorText(fieldRoundAfterR, styleRedAR, " " + String.valueOf(Conversions.hex(current.getAfter())).substring(12, 23));
 
@@ -1084,15 +1087,15 @@ public class VisualizationMagmaRound extends JDialog {
                 roundKey2 = String.valueOf(Conversions.hex(current.getBefore())).substring(12, 23);
 
                 fieldRoundKey.setText(null);
-                Style styleRedRK = getStyleText(fieldRoundKey, Color.RED);
+                Style styleRedRK = getStyleText(fieldRoundKey, Retro.MAROON);
                 insertColorText(fieldRoundKey, styleRedRK, "Round key:");
                 insertColorText(fieldRoundKey, styleRedRK, " " + String.valueOf(Conversions.hex(current.getAdditional())));
                 fieldRoundBeforeL.setText(null);
-                Style styleRedBL = getStyleText(fieldRoundBeforeL, Color.RED);
+                Style styleRedBL = getStyleText(fieldRoundBeforeL, Retro.MAROON);
                 insertColorText(fieldRoundBeforeL, styleRedBL, "Subblock L:");
                 insertColorText(fieldRoundBeforeL, styleRedBL, " " + String.valueOf(Conversions.hex(current.getBefore())).substring(0, 11));
                 fieldRoundBeforeR.setText(null);
-                Style styleRedBR = getStyleText(fieldRoundBeforeR, Color.RED);
+                Style styleRedBR = getStyleText(fieldRoundBeforeR, Retro.MAROON);
 
 
                 valueRoundBeforeL = String.valueOf(Conversions.hex(current.getBefore())).substring(0, 11);
@@ -1105,11 +1108,11 @@ public class VisualizationMagmaRound extends JDialog {
 //                fieldRoundAfterL.setText(null);
 //
 //
-//                Style styleRedAL = getStyleText(fieldRoundAfterL, Color.RED);
+//                Style styleRedAL = getStyleText(fieldRoundAfterL, Retro.MAROON);
 //                insertColorText(fieldRoundAfterL, styleRedAL, "Subblock L':");
 //                insertColorText(fieldRoundAfterL, styleRedAL, " " + String.valueOf(Conversions.hex(current.getAfter())).substring(0, 11));
 //                fieldRoundAfterR.setText(null);
-//                Style styleRedAR = getStyleText(fieldRoundAfterR, Color.RED);
+//                Style styleRedAR = getStyleText(fieldRoundAfterR, Retro.MAROON);
 //                insertColorText(fieldRoundAfterR, styleRedAR, "Subblock R':");
 //                insertColorText(fieldRoundAfterR, styleRedAR, " " + String.valueOf(Conversions.hex(current.getAfter())).substring(12, 23));
 
@@ -1190,26 +1193,26 @@ public class VisualizationMagmaRound extends JDialog {
                 valueRoundAfterR = String.valueOf(Conversions.hex(current.getAfter())).substring(12, 23);
 
                 fieldRoundKey.setText(null);
-                Style styleRedRK = getStyleText(fieldRoundKey, Color.RED);
+                Style styleRedRK = getStyleText(fieldRoundKey, Retro.MAROON);
                 insertColorText(fieldRoundKey, styleRedRK, "Round key:");
                 insertColorText(fieldRoundKey, styleRedRK, " " + String.valueOf(Conversions.hex(current.getAdditional())));
                 fieldRoundBeforeL.setText(null);
 
-                Style styleRedBL = getStyleText(fieldRoundBeforeL, Color.RED);
+                Style styleRedBL = getStyleText(fieldRoundBeforeL, Retro.MAROON);
                 insertColorText(fieldRoundBeforeL, styleRedBL, "Subblock L:");
                 insertColorText(fieldRoundBeforeL, styleRedBL, " " + String.valueOf(Conversions.hex(current.getBefore())).substring(0, 11));
                 fieldRoundBeforeR.setText(null);
 
-                Style styleRedBR = getStyleText(fieldRoundBeforeR, Color.RED);
+                Style styleRedBR = getStyleText(fieldRoundBeforeR, Retro.MAROON);
                 insertColorText(fieldRoundBeforeR, styleRedBR, "Subblock R:");
                 insertColorText(fieldRoundBeforeR, styleRedBR, " " + String.valueOf(Conversions.hex(current.getBefore())).substring(12, 23));
 //                fieldRoundAfterL.setText(null);
 //
-//                Style styleRedAL = getStyleText(fieldRoundAfterL, Color.RED);
+//                Style styleRedAL = getStyleText(fieldRoundAfterL, Retro.MAROON);
 //                insertColorText(fieldRoundAfterL, styleRedAL, "Subblock L':");
 //                insertColorText(fieldRoundAfterL, styleRedAL, " " + String.valueOf(Conversions.hex(current.getAfter())).substring(0, 11));
 //                fieldRoundAfterR.setText(null);
-//                Style styleRedAR = getStyleText(fieldRoundAfterR, Color.RED);
+//                Style styleRedAR = getStyleText(fieldRoundAfterR, Retro.MAROON);
 //                insertColorText(fieldRoundAfterR, styleRedAR, "Subblock R':");
 //                insertColorText(fieldRoundAfterR, styleRedAR, " " + String.valueOf(Conversions.hex(current.getAfter())).substring(12, 23));
 

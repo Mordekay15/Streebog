@@ -20,12 +20,7 @@ public class VisualizationExecutorMagmaRound extends SwingWorker<byte[], Object>
         this.algorithm = algorithm;
         this.data = data;
 
-        this.dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(parentComponent), "Encrypting...");
-        JProgressBar progressBar = new JProgressBar(JProgressBar.HORIZONTAL);
-        progressBar.setIndeterminate(true);
-        dialog.setLayout(new FlowLayout(FlowLayout.LEFT));
-        dialog.add(progressBar);
-        dialog.pack();
+        this.dialog = ui.RetroDialogs.progress(parentComponent, "Preparing the Magma round...");
 
     }
 
